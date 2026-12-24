@@ -2124,7 +2124,7 @@
             <button class="circle-btn" type="button" id="nextWorkBtn" aria-label="下一个作品">→</button>
             <button class="btn-primary" type="button" id="openCurrentWorkBtn">查看当前案例详情 ↗</button>
           </div>
-          <span class="carousel-hint">支持点击侧边卡片、按钮或键盘 ← / → 切换</span>
+          <span class="carousel-hint">鼠标悬停 2 秒自动切换下一个 · 支持点击或键盘 ← / →</span>
         </div>
       </div>
     </section>
@@ -3136,9 +3136,55 @@
       updateCarouselTransforms();
     }
 
-    prevWorkBtn.addEventListener('click', () => stepCarousel(-1));
-    nextWorkBtn.addEventListener('click', () => stepCarousel(1));
-    openCurrentWorkBtn.addEventListener('click', () => openCaseModal(filteredWorks, currentWorkIndex));
+    // Hover 2-second auto-advance on the 3D carousel
+    const carouselShell = document.getElementById('carouselShell');
+    let carouselHoverTimer = null;
+    let isCarouselHovered = false;
+
+    function stopCarouselHoverAuto() {
+      if (carouselHoverTimer) {
+        clearTimeout(carouselHoverTimer);
+        carouselHoverTimer = null;
+      }
+    }
+
+    function scheduleCarouselHoverAuto() {
+      stopCarouselHoverAuto();
+      if (!isCarouselHovered || prefersReducedMotion || filteredWorks.length <= 1) return;
+      carouselHoverTimer = setTimeout(() => {
+        const modalOpen =
+          (caseModal && caseModal.classList.contains('is-open')) ||
+          (qrModal && qrModal.classList.contains('is-open'));
+        if (isCarouselHovered && !modalOpen && filteredWorks.length > 1) {
+          stepCarousel(1);
+          scheduleCarouselHoverAuto();
+        }
+      }, 2000);
+    }
+
+    if (carouselShell) {
+      carouselShell.addEventListener('mouseenter', () => {
+        isCarouselHovered = true;
+        scheduleCarouselHoverAuto();
+      });
+      carouselShell.addEventListener('mouseleave', () => {
+        isCarouselHovered = false;
+        stopCarouselHoverAuto();
+      });
+    }
+
+    prevWorkBtn.addEventListener('click', () => {
+      stepCarousel(-1);
+      if (isCarouselHovered) scheduleCarouselHoverAuto();
+    });
+    nextWorkBtn.addEventListener('click', () => {
+      stepCarousel(1);
+      if (isCarouselHovered) scheduleCarouselHoverAuto();
+    });
+    openCurrentWorkBtn.addEventListener('click', () => {
+      stopCarouselHoverAuto();
+      openCaseModal(filteredWorks, currentWorkIndex);
+    });
 
     renderFilters();
     renderCarousel();
