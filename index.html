@@ -1,0 +1,3161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huahua. — 唐梅（花花）个人作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #061118;
+      --bg-deep: #03090E;
+      --bg-stage: #07121A;
+      --bg-surface: rgba(16, 29, 37, 0.76);
+      --bg-surface-strong: rgba(23, 36, 44, 0.9);
+      --accent: #C9FF32;
+      --accent-soft: rgba(201, 255, 50, 0.14);
+      --accent-border: rgba(201, 255, 50, 0.34);
+      --text-primary: #F4F7F7;
+      --text-secondary: #B2BFC4;
+      --text-muted: #91A0A8;
+      --border-subtle: rgba(244, 247, 247, 0.1);
+      --border-strong: rgba(244, 247, 247, 0.18);
+      --font-display: 'Barlow Condensed', 'DIN Condensed', 'Arial Narrow', sans-serif;
+      --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-stage);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-stage);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ============ Top Progress Bar ============ */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #e6ff99);
+      z-index: 120;
+      box-shadow: 0 0 12px rgba(201, 255, 50, 0.6);
+      transition: width 80ms linear;
+    }
+
+    /* ============ Top Navigation ============ */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 72px;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(180deg, rgba(6, 17, 24, 0.86) 0%, rgba(6, 17, 24, 0.38) 70%, transparent 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(244, 247, 247, 0.06);
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(201, 255, 50, 0.8);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 29, 37, 0.65);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .nav-link {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 220ms var(--ease-out), background-color 220ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-link .num {
+      font-family: var(--font-display);
+      font-size: 14px;
+      margin-right: 4px;
+      opacity: 0.65;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-link.active {
+      background: var(--accent);
+      color: #061118;
+      font-weight: 600;
+    }
+
+    .nav-link.active .num {
+      opacity: 1;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-role {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .nav-contact-btn {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 200ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+    }
+
+    .nav-contact-btn:hover {
+      background: var(--accent);
+      color: #061118;
+      transform: translateY(-1px);
+    }
+
+    /* ============ Fixed Full-Bleed 3D IP Stage ============ */
+    .stage-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 68% 42%, #0e202b 0%, #07121A 55%, #03090E 100%);
+      pointer-events: none;
+    }
+
+    .stage-scene {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.035);
+      transition: opacity 720ms var(--ease-out), transform 900ms var(--ease-out);
+      will-change: opacity, transform;
+    }
+
+    .stage-scene.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .stage-scene img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Hero 3D parallax + mouse-follow lime spotlight */
+    .hero-gaze-wrap {
+      position: absolute;
+      inset: -1.2%;
+      will-change: transform;
+      transform-style: preserve-3d;
+      background: radial-gradient(circle at 50% 42%, #0b1b24 0%, #061118 58%, #040b10 100%);
+    }
+
+    .hero-gaze-poster,
+    .hero-gaze-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .hero-gaze-poster {
+      object-fit: cover;
+      object-position: center 12%;
+      z-index: 1;
+    }
+
+    .hero-gaze-canvas {
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 280ms ease-out;
+    }
+
+    .hero-gaze-canvas.is-ready {
+      opacity: 1;
+    }
+
+    .hero-cursor-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background: radial-gradient(460px circle at 50% 45%, rgba(201, 255, 50, 0.12), transparent 62%);
+      transition: background 120ms linear;
+      mix-blend-mode: screen;
+    }
+
+    /* Unified One-Shot Stage covers Chapters 01 (Hero) → 02 (Bio) → 03 (Folder) on #scene-hero */
+
+    /* Works ambient dark stage */
+    #scene-works {
+      background:
+        radial-gradient(620px circle at 50% 44%, rgba(201, 255, 50, 0.08), transparent 65%),
+        radial-gradient(900px circle at 18% 80%, rgba(24, 58, 74, 0.34), transparent 60%),
+        linear-gradient(180deg, #061118 0%, #03090E 100%);
+    }
+
+    /* Outro floating animation */
+    #scene-outro img {
+      object-position: center 36%;
+      animation: floatZeroG 5.8s ease-in-out infinite;
+    }
+
+    @keyframes floatZeroG {
+      0%, 100% { transform: translateY(0px) scale(1.01); }
+      50% { transform: translateY(-14px) scale(1.02); }
+    }
+
+    /* Cinematic vignette & readability gradient */
+    .stage-vignette {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at center, transparent 44%, rgba(3, 9, 14, 0.64) 100%),
+        linear-gradient(90deg, rgba(3, 9, 14, 0.82) 0%, rgba(3, 9, 14, 0.42) 38%, rgba(3, 9, 14, 0.08) 64%, rgba(3, 9, 14, 0.14) 100%),
+        linear-gradient(180deg, rgba(3, 9, 14, 0.45) 0%, transparent 22%, transparent 72%, rgba(3, 9, 14, 0.85) 100%);
+      transition: opacity 500ms var(--ease-out);
+    }
+
+    /* Subtle film grain */
+    .stage-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.055;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+      background-size: 3px 3px;
+    }
+
+    /* ============ Main Scrollytelling Chapters ============ */
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .chapter {
+      min-height: 100vh;
+      padding: 108px clamp(20px, 5vw, 72px) 84px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .chapter-inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 29, 37, 0.74);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      backdrop-filter: blur(10px);
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ============ Chapter 01: Hero ============ */
+    #hero {
+      justify-content: space-between;
+      padding-top: 112px;
+      padding-bottom: 44px;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .gaze-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 29, 37, 0.72);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+      backdrop-filter: blur(10px);
+    }
+
+    .gaze-indicator {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(244, 247, 247, 0.1);
+      border: 1px solid rgba(244, 247, 247, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .gaze-indicator-dot {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: translate(-50%, -50%);
+      transition: left 90ms linear, top 90ms linear;
+    }
+
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: end;
+      gap: 32px;
+      margin-top: auto;
+    }
+
+    .hero-copy {
+      max-width: 460px;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 520ms var(--ease-out) 120ms, transform 560ms var(--ease-out) 120ms;
+    }
+
+    body.is-revealed .hero-copy {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-display {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5.6vw, 82px);
+      line-height: 0.92;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      text-shadow: 0 12px 40px rgba(3, 9, 14, 0.72);
+    }
+
+    .hero-display .accent {
+      color: var(--accent);
+    }
+
+    .hero-headline-cn {
+      margin-top: 18px;
+      font-size: clamp(22px, 2.6vw, 32px);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-sub {
+      margin-top: 12px;
+      max-width: 520px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: #061118;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(201, 255, 50, 0.25);
+      transition: transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(201, 255, 50, 0.36);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 29, 37, 0.72);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      transition: border-color 220ms var(--ease-out), color 220ms var(--ease-out), transform 220ms var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .hero-side-card {
+      justify-self: end;
+      max-width: 340px;
+      padding: 18px 20px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 29, 37, 0.72);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 520ms var(--ease-out) 240ms, transform 560ms var(--ease-out) 240ms;
+    }
+
+    body.is-revealed .hero-side-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-side-label {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .hero-side-text {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .scroll-cue {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .scroll-mouse {
+      width: 18px;
+      height: 28px;
+      border-radius: 10px;
+      border: 1.5px solid var(--text-muted);
+      position: relative;
+    }
+
+    .scroll-mouse::after {
+      content: '';
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      width: 3px;
+      height: 6px;
+      border-radius: 2px;
+      background: var(--accent);
+      transform: translateX(-50%);
+      animation: wheelDrop 1.8s ease-in-out infinite;
+    }
+
+    @keyframes wheelDrop {
+      0% { transform: translate(-50%, 0); opacity: 1; }
+      75% { transform: translate(-50%, 10px); opacity: 0.15; }
+      100% { transform: translate(-50%, 0); opacity: 0; }
+    }
+
+    /* ============ Chapter 02: Biography ============ */
+    .bio-layout {
+      max-width: 680px;
+      position: relative;
+    }
+
+    .bio-watermark {
+      position: absolute;
+      top: -46px;
+      left: -14px;
+      font-family: var(--font-display);
+      font-size: clamp(92px, 14vw, 188px);
+      font-weight: 800;
+      line-height: 0.85;
+      color: rgba(201, 255, 50, 0.075);
+      letter-spacing: -0.02em;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      transition: opacity 260ms var(--ease-out);
+    }
+
+    .section-display {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6vw, 76px);
+      line-height: 0.94;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      margin-top: 16px;
+    }
+
+    .section-display .accent {
+      color: var(--accent);
+    }
+
+    .bio-tabs {
+      margin-top: 24px;
+      display: inline-flex;
+      gap: 8px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 29, 37, 0.8);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(12px);
+    }
+
+    .bio-tab {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      transition: all 220ms var(--ease-out);
+    }
+
+    .bio-tab:hover {
+      color: var(--text-primary);
+    }
+
+    .bio-tab.active {
+      background: var(--accent);
+      color: #061118;
+    }
+
+    .bio-card {
+      margin-top: 20px;
+      padding: 28px 30px;
+      border-radius: var(--radius-lg);
+      background: rgba(16, 29, 37, 0.78);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 24px 60px rgba(3, 9, 14, 0.45);
+    }
+
+    .bio-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .bio-company {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .bio-role {
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .bio-duration {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(244, 247, 247, 0.06);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .bio-points {
+      margin-top: 18px;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .bio-points li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .bio-points li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .skills-row {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 17, 24, 0.72);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    /* ============ Chapter 03: Interactive 3D Portfolio Folder ============ */
+    .folder-layout {
+      max-width: 640px;
+    }
+
+    .folder-lead {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: min(410px, 46vw);
+    }
+
+    .folder-stage {
+      margin-top: 42px;
+      position: relative;
+      width: min(100%, 460px);
+      height: 360px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .folder-unit {
+      position: relative;
+      width: 340px;
+      height: 236px;
+      cursor: pointer;
+      user-select: none;
+      transform-style: preserve-3d;
+      transition: transform 420ms var(--ease-spring);
+    }
+
+    .folder-unit:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Back plate of folder */
+    .folder-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      background: linear-gradient(155deg, #1b2f3b 0%, #101d25 100%);
+      border: 1px solid rgba(244, 247, 247, 0.16);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Folder category tabs */
+    .folder-tabs {
+      position: absolute;
+      top: -28px;
+      left: 16px;
+      display: flex;
+      gap: 5px;
+      z-index: 1;
+    }
+
+    .folder-tab-pill {
+      padding: 6px 11px 10px;
+      border-radius: 12px 12px 0 0;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      background: #172833;
+      color: var(--text-secondary);
+      border: 1px solid rgba(244, 247, 247, 0.12);
+      border-bottom: none;
+      white-space: nowrap;
+    }
+
+    .folder-tab-pill.lime {
+      background: var(--accent);
+      color: #061118;
+      border-color: var(--accent);
+    }
+
+    /* Peeking 3D Eyes — tucked cleanly at top-right with clear gap from tabs */
+    .peeking-eyes {
+      position: absolute;
+      top: -17px;
+      right: 16px;
+      display: flex;
+      gap: 6px;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 380ms var(--ease-spring);
+    }
+
+    .folder-unit.is-open .peeking-eyes {
+      transform: translateY(-22px) scale(1.06);
+    }
+
+    .eye-ball {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #e5edf0 72%, #b8c6cc 100%);
+      border: 2px solid #061118;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 -3px 6px rgba(0, 0, 0, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .eye-pupil {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #061118;
+      position: relative;
+      transition: transform 70ms linear;
+    }
+
+    .eye-pupil::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 3px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffffff;
+    }
+
+    /* Fan-out work cards inside folder */
+    .folder-cards {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      width: 240px;
+      height: 164px;
+      transform: translateX(-50%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .folder-mini-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0e1c24;
+      border: 1.5px solid rgba(244, 247, 247, 0.18);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.5);
+      transform-origin: center bottom;
+      transition: transform 520ms var(--ease-spring), opacity 360ms var(--ease-out), border-color 200ms ease;
+      pointer-events: none;
+    }
+
+    .folder-mini-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .folder-mini-label {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(6, 17, 24, 0.84);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .folder-mini-label span:last-child {
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    /* Closed state stacked subtly */
+    .folder-mini-card:nth-child(1) { transform: translateY(-6px) rotate(-3deg) scale(0.92); opacity: 0.9; }
+    .folder-mini-card:nth-child(2) { transform: translateY(-10px) rotate(1.5deg) scale(0.94); opacity: 0.94; }
+    .folder-mini-card:nth-child(3) { transform: translateY(-4px) rotate(4deg) scale(0.92); opacity: 0.9; }
+    .folder-mini-card:nth-child(4) { transform: translateY(-14px) rotate(-1deg) scale(0.96); opacity: 0.96; }
+
+    /* Open state fan-out */
+    .folder-unit.is-open .folder-mini-card {
+      pointer-events: auto;
+    }
+
+    .folder-unit.is-open .folder-mini-card:nth-child(1) {
+      transform: translate(-112px, -138px) rotate(-15deg) scale(0.94);
+    }
+
+    .folder-unit.is-open .folder-mini-card:nth-child(2) {
+      transform: translate(-34px, -168px) rotate(-5deg) scale(0.98);
+    }
+
+    .folder-unit.is-open .folder-mini-card:nth-child(3) {
+      transform: translate(52px, -162px) rotate(6deg) scale(0.98);
+    }
+
+    .folder-unit.is-open .folder-mini-card:nth-child(4) {
+      transform: translate(124px, -126px) rotate(16deg) scale(0.94);
+    }
+
+    .folder-unit.is-open .folder-mini-card:hover {
+      z-index: 10;
+      border-color: var(--accent);
+      transform: translateY(-184px) scale(1.06) rotate(0deg);
+    }
+
+    /* Front flap of folder */
+    .folder-front {
+      position: absolute;
+      inset: 22px 0 0 0;
+      z-index: 5;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(28, 46, 57, 0.96) 0%, rgba(15, 28, 36, 0.98) 100%);
+      border: 1px solid rgba(201, 255, 50, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 24px 50px rgba(0, 0, 0, 0.55);
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transform-origin: bottom center;
+      transition: transform 520ms var(--ease-spring), border-color 260ms ease;
+    }
+
+    .folder-unit.is-open .folder-front {
+      transform: rotateX(-28deg) translateY(8px);
+      border-color: var(--accent);
+    }
+
+    .folder-front-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .folder-badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .folder-state-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .folder-title {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    .folder-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .folder-footer-actions {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ============ Chapter 04: Selected Works 3D Carousel ============ */
+    #works {
+      padding-top: 108px;
+      padding-bottom: 96px;
+    }
+
+    .works-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .works-filters {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(16, 29, 37, 0.78);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all 220ms var(--ease-out);
+    }
+
+    .filter-btn .count {
+      font-family: var(--font-display);
+      font-size: 14px;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(244, 247, 247, 0.08);
+      color: var(--text-muted);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #061118;
+      font-weight: 700;
+    }
+
+    .filter-btn.active .count {
+      background: rgba(6, 17, 24, 0.16);
+      color: #061118;
+    }
+
+    .carousel-shell {
+      margin-top: 38px;
+      position: relative;
+      height: 450px;
+      perspective: 1400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+
+    .work-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(82vw, 500px);
+      height: 390px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #0f1d26;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+      cursor: pointer;
+      transition: transform 520ms var(--ease-out), opacity 420ms var(--ease-out), filter 420ms var(--ease-out), border-color 260ms ease;
+      transform-origin: center center;
+      will-change: transform, opacity;
+    }
+
+    .work-card.is-center {
+      border-color: var(--accent-border);
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(201, 255, 50, 0.25);
+    }
+
+    .work-card-media {
+      position: relative;
+      width: 100%;
+      height: 68%;
+      overflow: hidden;
+      background: #08131a;
+    }
+
+    .work-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 520ms var(--ease-out);
+    }
+
+    .work-card.is-center:hover .work-card-media img {
+      transform: scale(1.04);
+    }
+
+    .work-card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(6, 17, 24, 0.8);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+
+    .work-card-body {
+      height: 32%;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #101d25 0%, #0b161d 100%);
+    }
+
+    .work-card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .work-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .work-card-period {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .work-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .work-card-cta {
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .carousel-controls {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .carousel-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .circle-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(16, 29, 37, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 200ms var(--ease-out);
+    }
+
+    .circle-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #061118;
+    }
+
+    .carousel-counter {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+    }
+
+    .carousel-counter .total {
+      color: var(--text-muted);
+    }
+
+    .carousel-hint {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ============ Chapter 05: Outro & Contact ============ */
+    #outro {
+      justify-content: flex-end;
+      padding-bottom: 44px;
+    }
+
+    .outro-panel {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      padding: 26px clamp(20px, 4vw, 40px);
+      border-radius: 26px;
+      background: rgba(6, 17, 24, 0.56);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+    }
+
+    .outro-display {
+      margin-top: 14px;
+      font-family: var(--font-display);
+      font-size: clamp(46px, 7vw, 88px);
+      line-height: 0.92;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .outro-display .accent {
+      color: var(--accent);
+    }
+
+    .outro-sub {
+      margin-top: 14px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    .outro-actions {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .outro-footnote {
+      margin-top: 22px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ============ Side Chapter Rail ============ */
+    .chapter-rail {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rail-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(244, 247, 247, 0.24);
+      border: 1px solid rgba(244, 247, 247, 0.28);
+      transition: all 240ms var(--ease-out);
+      position: relative;
+    }
+
+    .rail-dot.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.3);
+      box-shadow: 0 0 12px rgba(201, 255, 50, 0.7);
+    }
+
+    /* ============ Modals (Case Detail & WeChat QR) ============ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(3, 9, 14, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(14px, 3vw, 32px);
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: min(100%, 980px);
+      max-height: 90vh;
+      border-radius: 26px;
+      background: #0c1820;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-dialog.qr-dialog {
+      width: min(100%, 420px);
+      text-align: center;
+    }
+
+    .modal-head {
+      padding: 20px 26px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(16, 29, 37, 0.9);
+    }
+
+    .modal-head-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(244, 247, 247, 0.08);
+      color: var(--text-primary);
+      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+
+    .modal-close:hover {
+      background: var(--accent);
+      color: #061118;
+    }
+
+    .modal-body {
+      padding: 26px;
+      overflow-y: auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    .modal-title {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .modal-intro {
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+    }
+
+    .modal-result-box {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text-primary);
+    }
+
+    .modal-result-box strong {
+      color: var(--accent);
+      margin-right: 8px;
+    }
+
+    .modal-sections {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .modal-section-card {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(16, 29, 37, 0.72);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-section-card h4 {
+      font-size: 14px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .modal-section-card p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .modal-gallery {
+      display: grid;
+      gap: 16px;
+    }
+
+    .modal-gallery img {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      background: #061118;
+    }
+
+    .modal-foot {
+      padding: 16px 26px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(16, 29, 37, 0.85);
+    }
+
+    .qr-wrap {
+      padding: 28px 26px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .qr-frame {
+      width: 228px;
+      height: 228px;
+      padding: 12px;
+      border-radius: 20px;
+      background: #061118;
+      border: 1px solid var(--accent-border);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 1040px) {
+      .nav-links, .nav-role, .chapter-rail {
+        display: none;
+      }
+
+      .hero-bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-side-card {
+        justify-self: start;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .chapter {
+        padding: 96px 18px 64px;
+      }
+
+      .folder-lead {
+        max-width: 100%;
+      }
+
+      .folder-stage {
+        height: 320px;
+      }
+
+      .folder-unit {
+        width: 292px;
+        height: 210px;
+      }
+
+      .folder-unit.is-open .folder-mini-card:nth-child(1) {
+        transform: translate(-64px, -118px) rotate(-12deg) scale(0.82);
+      }
+
+      .folder-unit.is-open .folder-mini-card:nth-child(2) {
+        transform: translate(-18px, -142px) rotate(-4deg) scale(0.84);
+      }
+
+      .folder-unit.is-open .folder-mini-card:nth-child(3) {
+        transform: translate(26px, -138px) rotate(5deg) scale(0.84);
+      }
+
+      .folder-unit.is-open .folder-mini-card:nth-child(4) {
+        transform: translate(70px, -112px) rotate(13deg) scale(0.82);
+      }
+
+      .carousel-shell {
+        height: 390px;
+      }
+
+      .work-card {
+        height: 340px;
+      }
+    }
+
+    /* ============ Opening A: 0.9s Cinematic Curtain + Spotlight Push-In ============ */
+    .intro-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(520px circle at 50% 48%, rgba(201, 255, 50, 0.08), transparent 68%),
+        #03090e;
+      transition: transform 620ms cubic-bezier(0.76, 0, 0.24, 1), opacity 380ms ease-out 260ms;
+      will-change: transform, opacity;
+    }
+
+    .intro-curtain.is-done {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .intro-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .intro-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 22px rgba(201, 255, 50, 0.85);
+    }
+
+    .intro-sub {
+      margin-top: 10px;
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .intro-bar-wrap {
+      margin-top: 26px;
+      width: 196px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .intro-bar-track {
+      width: 100%;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(244, 247, 247, 0.14);
+      overflow: hidden;
+    }
+
+    .intro-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(201, 255, 50, 0.55), var(--accent));
+      box-shadow: 0 0 12px rgba(201, 255, 50, 0.7);
+      transition: width 90ms linear;
+    }
+
+    .intro-pct {
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero push-in & diagonal lime spotlight sweep upon reveal */
+    body:not(.is-revealed) #scene-hero {
+      transform: scale(1.085);
+      filter: brightness(0.72);
+    }
+
+    body.is-revealed #scene-hero {
+      transition: opacity 720ms var(--ease-out), transform 960ms cubic-bezier(0.16, 1, 0.3, 1), filter 900ms var(--ease-out);
+      filter: brightness(1);
+    }
+
+    .hero-light-sweep {
+      position: absolute;
+      inset: -10%;
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(
+        112deg,
+        transparent 34%,
+        rgba(201, 255, 50, 0.16) 49%,
+        rgba(255, 255, 255, 0.09) 52%,
+        transparent 66%
+      );
+      transform: translateX(-55%);
+    }
+
+    body.is-revealed .hero-light-sweep {
+      animation: heroLimeSweep 1050ms cubic-bezier(0.22, 1, 0.36, 1) 80ms 1 forwards;
+    }
+
+    @keyframes heroLimeSweep {
+      0% { opacity: 0; transform: translateX(-55%); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translateX(65%); }
+    }
+
+    /* ============ Cursor A: Lime Magnetic Halo + Context Pill Cursor ============ */
+    .custom-cursor-dot,
+    .custom-cursor-ring,
+    .cursor-ripple {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 950;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body.has-custom-cursor,
+      body.has-custom-cursor * {
+        cursor: none !important;
+      }
+
+      .custom-cursor-dot {
+        display: block;
+        width: 7px;
+        height: 7px;
+        margin: -3.5px 0 0 -3.5px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 12px rgba(201, 255, 50, 0.85);
+        opacity: 0;
+        transition: opacity 200ms ease, transform 180ms var(--ease-out), background 180ms ease;
+        will-change: transform, opacity;
+      }
+
+      .custom-cursor-ring {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        margin: -18px 0 0 -18px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(201, 255, 50, 0.62);
+        background: rgba(201, 255, 50, 0.03);
+        opacity: 0;
+        transition:
+          opacity 220ms ease,
+          width 240ms var(--ease-out),
+          height 240ms var(--ease-out),
+          margin 240ms var(--ease-out),
+          background 220ms ease,
+          border-color 220ms ease,
+          box-shadow 220ms ease;
+        will-change: transform, width, height, opacity;
+      }
+
+      .custom-cursor-dot.is-visible,
+      .custom-cursor-ring.is-visible {
+        opacity: 1;
+      }
+
+      .cursor-pill-label {
+        font-family: var(--font-display);
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        color: #061118;
+        white-space: nowrap;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: opacity 160ms ease, transform 200ms var(--ease-out);
+      }
+
+      /* Interactive button/link magnetic halo */
+      .custom-cursor-ring.is-pointer {
+        width: 50px;
+        height: 50px;
+        margin: -25px 0 0 -25px;
+        background: rgba(201, 255, 50, 0.12);
+        border-color: rgba(201, 255, 50, 0.92);
+        box-shadow: 0 0 24px rgba(201, 255, 50, 0.22);
+      }
+
+      .custom-cursor-dot.is-pointer {
+        background: #ffffff;
+      }
+
+      /* Context-aware pill (OPEN ↗ / VIEW ↗ / DRAG / SAY HI) */
+      .custom-cursor-ring.is-pill {
+        width: 88px;
+        height: 34px;
+        margin: -17px 0 0 -44px;
+        background: var(--accent);
+        border-color: var(--accent);
+        box-shadow: 0 10px 28px rgba(201, 255, 50, 0.36);
+      }
+
+      .custom-cursor-ring.is-pill .cursor-pill-label {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .custom-cursor-dot.is-pill {
+        opacity: 0 !important;
+      }
+
+      .custom-cursor-ring.is-down {
+        box-shadow: 0 0 28px rgba(201, 255, 50, 0.45);
+      }
+
+      /* Click ripple wave */
+      .cursor-ripple {
+        display: block;
+        width: 14px;
+        height: 14px;
+        margin: -7px 0 0 -7px;
+        border-radius: 50%;
+        border: 1.5px solid var(--accent);
+        animation: cursorRippleOut 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes cursorRippleOut {
+        0% { transform: translate3d(var(--rx), var(--ry), 0) scale(1); opacity: 0.85; }
+        100% { transform: translate3d(var(--rx), var(--ry), 0) scale(4.2); opacity: 0; }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .intro-curtain { display: none !important; }
+      body:not(.is-revealed) #scene-hero { transform: none; filter: none; }
+      .hero-light-sweep { display: none !important; }
+      .hero-copy, .hero-side-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      #scene-outro img, .scroll-mouse::after {
+        animation: none;
+      }
+      .stage-scene, .folder-mini-card, .folder-front, .work-card {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Opening A: 0.9s Cinematic Brand Curtain -->
+  <div class="intro-curtain" id="introCurtain" aria-hidden="true">
+    <div class="intro-brand">
+      <span class="intro-dot"></span>
+      <span>HUAHUA.</span>
+    </div>
+    <div class="intro-sub">DESIGN × OPERATIONS · PORTFOLIO</div>
+    <div class="intro-bar-wrap">
+      <div class="intro-bar-track"><div class="intro-bar-fill" id="introBarFill"></div></div>
+      <div class="intro-pct" id="introPct">00%</div>
+    </div>
+  </div>
+
+  <!-- Cursor A: Lime Magnetic Halo + Context Pill -->
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-pill-label" id="cursorPillLabel"></span>
+  </div>
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Fixed Top Navigation -->
+  <header class="top-nav">
+    <a href="#hero" class="brand-mark">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Huahua.</span>
+    </a>
+
+    <nav class="nav-links" aria-label="章节导航">
+      <a class="nav-link active" href="#hero" data-chapter="hero"><span class="num">01</span>初次见面</a>
+      <a class="nav-link" href="#bio" data-chapter="bio"><span class="num">02</span>个人履历</a>
+      <a class="nav-link" href="#folder" data-chapter="folder"><span class="num">03</span>作品文件夹</a>
+      <a class="nav-link" href="#works" data-chapter="works"><span class="num">04</span>作品预览</a>
+      <a class="nav-link" href="#outro" data-chapter="outro"><span class="num">05</span>无限可能</a>
+    </nav>
+
+    <div class="nav-right">
+      <span class="nav-role">UI / UX &amp; BRAND</span>
+      <button class="nav-contact-btn" type="button" id="navContactBtn">联系花花</button>
+    </div>
+  </header>
+
+  <!-- Fixed 3D IP Backdrop Stage -->
+  <div class="stage-backdrop" aria-hidden="true">
+    <!-- Chapter 01 → 02 → 03: Unified One-Shot Stage (Hero Gaze + 01→02 + 02→03 Walk & Sit) -->
+    <div class="stage-scene is-active" id="scene-hero">
+      <div class="hero-gaze-wrap" id="heroGazeWrap">
+        <img class="hero-gaze-poster" id="heroGazePoster" src="assets/ip/gaze-frames/frame-30.webp" alt="" />
+        <canvas class="hero-gaze-canvas" id="heroGazeCanvas"></canvas>
+        <div class="hero-cursor-glow" id="heroCursorGlow"></div>
+        <div class="hero-light-sweep" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <!-- Chapter 04: Dark Ambient Stage for Selected Works -->
+    <div class="stage-scene" id="scene-works"></div>
+
+    <!-- Chapter 05: Zero-Gravity Floating Outro -->
+    <div class="stage-scene" id="scene-outro">
+      <img src="assets/ip/ip-outro-float.jpg" alt="" />
+    </div>
+
+    <div class="stage-vignette"></div>
+    <div class="stage-grain"></div>
+  </div>
+
+  <!-- Right Side Chapter Rail -->
+  <aside class="chapter-rail" aria-label="章节进度">
+    <a class="rail-dot active" href="#hero" data-chapter="hero" title="01 初次见面"></a>
+    <a class="rail-dot" href="#bio" data-chapter="bio" title="02 个人履历"></a>
+    <a class="rail-dot" href="#folder" data-chapter="folder" title="03 作品文件夹"></a>
+    <a class="rail-dot" href="#works" data-chapter="works" title="04 作品预览"></a>
+    <a class="rail-dot" href="#outro" data-chapter="outro" title="05 无限可能"></a>
+  </aside>
+
+  <main>
+    <!-- ============ CHAPTER 01: HERO ============ -->
+    <section class="chapter" id="hero" data-scene="hero">
+      <div class="chapter-inner" style="display:flex;flex-direction:column;min-height:calc(100vh - 156px);justify-content:space-between;">
+        <div class="hero-top-meta">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>01 / 初次见面 · TANG MEI (HUAHUA)</span>
+          <div class="gaze-pill" id="gazeStatusPill">
+            <span>60 帧丝滑视线追踪</span>
+            <span class="gaze-indicator"><span class="gaze-indicator-dot" id="gazeDot"></span></span>
+            <span id="gazeLabel">正视</span>
+          </div>
+        </div>
+
+        <div class="hero-bottom-grid">
+          <div class="hero-copy">
+            <h1 class="hero-display">DESIGN WITH <span class="accent">CLARITY.</span></h1>
+            <p class="hero-headline-cn">我把混乱，变成能推进的方案。</p>
+            <p class="hero-sub">
+              我是唐梅（花花），拥有 7+ 年 UI / UX 与品牌视觉实战经验。擅长在复杂业务、多端产品与品牌视觉之间建立清晰结构，让设计既好看、又能落地推进。
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#bio">先认识我，再看作品 ↗</a>
+              <a class="btn-ghost" href="#works">直达精选案例</a>
+            </div>
+          </div>
+
+          <div class="hero-side-card">
+            <div class="hero-side-label">DESIGN × OPERATIONS · 2026</div>
+            <p class="hero-side-text">
+              专注于复杂业务梳理、多端产品体验与品牌视觉落地。移动光标与角色互动，向下滚动即可查看完整履历、3D 作品文件夹与代表案例。
+            </p>
+            <div class="scroll-cue">
+              <span class="scroll-mouse" aria-hidden="true"></span>
+              <span>向下滚动，浏览履历与精选案例</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 02: BIOGRAPHY ============ -->
+    <section class="chapter" id="bio" data-scene="bio">
+      <div class="chapter-inner">
+        <div class="bio-layout">
+          <div class="bio-watermark" id="bioWatermark">2021–2026</div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span>02 / 个人履历 · BIOGRAPHY</span>
+          <h2 class="section-display">DESIGN. <span class="accent">SYSTEM.</span> BUILD.</h2>
+
+          <div class="bio-tabs" role="tablist" aria-label="工作经历时间线">
+            <button class="bio-tab active" type="button" role="tab" aria-selected="true" data-exp="0">2021.04 – 2026.06</button>
+            <button class="bio-tab" type="button" role="tab" aria-selected="false" data-exp="1">2018.09 – 2021.02</button>
+          </div>
+
+          <article class="bio-card" id="bioCard">
+            <!-- Rendered by JS -->
+          </article>
+
+          <div class="skills-row" id="skillsRow">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 03: INTERACTIVE 3D FOLDER ============ -->
+    <section class="chapter" id="folder" data-scene="folder">
+      <div class="chapter-inner">
+        <div class="folder-layout">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>03 / 作品文件夹 · INTERACTIVE FOLDER</span>
+          <h2 class="section-display">OPEN THE <span class="accent">PORTFOLIO.</span></h2>
+          <p class="folder-lead">
+            点击下方的 3D 文件夹即可弹出我的 4 组代表项目卡片，再点击任意一张卡片直接进入完整案例详情；文件夹里的小眼睛也会一直跟着你的光标转。
+          </p>
+
+          <div class="folder-stage">
+            <div class="folder-unit" id="folderUnit" role="button" tabindex="0" aria-expanded="false" aria-label="展开或收起作品文件夹">
+              <div class="folder-tabs" aria-hidden="true">
+                <span class="folder-tab-pill lime">UI / UX</span>
+                <span class="folder-tab-pill">品牌官网</span>
+                <span class="folder-tab-pill">平面 / IP</span>
+              </div>
+
+              <div class="folder-back"></div>
+
+              <div class="peeking-eyes" aria-hidden="true">
+                <div class="eye-ball"><div class="eye-pupil"></div></div>
+                <div class="eye-ball"><div class="eye-pupil"></div></div>
+              </div>
+
+              <div class="folder-cards" id="folderCards">
+                <!-- 4 real projects rendered by JS -->
+              </div>
+
+              <div class="folder-front">
+                <div class="folder-front-top">
+                  <span class="folder-badge">4 CORE CASES + 8 POSTERS</span>
+                  <span class="folder-state-hint" id="folderStateHint">点击展开 ↗</span>
+                </div>
+                <div>
+                  <div class="folder-title">Portfolio — Huahua</div>
+                  <div class="folder-sub">智行通 · 齐碳科技官网 · REST 票务 · 平面与 IP</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="folder-footer-actions">
+            <button class="btn-primary" type="button" id="toggleFolderBtn">展开 / 收起文件夹</button>
+            <a class="btn-ghost" href="#works">进入 3D 作品景深轮播 ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 04: SELECTED WORKS 3D CAROUSEL ============ -->
+    <section class="chapter" id="works" data-scene="works">
+      <div class="chapter-inner">
+        <div class="works-header">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-dot"></span>04 / 作品预览 · SELECTED WORKS</span>
+            <h2 class="section-display">REAL CASES, <span class="accent">ZERO FILLER.</span></h2>
+          </div>
+          <div class="carousel-counter" id="carouselCounter">01 <span class="total">/ 12</span></div>
+        </div>
+
+        <div class="works-filters" id="worksFilters" role="tablist" aria-label="作品分类筛选">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="carousel-shell" id="carouselShell">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <div class="carousel-nav-group">
+            <button class="circle-btn" type="button" id="prevWorkBtn" aria-label="上一个作品">←</button>
+            <button class="circle-btn" type="button" id="nextWorkBtn" aria-label="下一个作品">→</button>
+            <button class="btn-primary" type="button" id="openCurrentWorkBtn">查看当前案例详情 ↗</button>
+          </div>
+          <span class="carousel-hint">支持点击侧边卡片、按钮或键盘 ← / → 切换</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAPTER 05: OUTRO & CONTACT ============ -->
+    <section class="chapter" id="outro" data-scene="outro">
+      <div class="chapter-inner">
+        <div class="outro-panel">
+          <span class="eyebrow"><span class="eyebrow-dot"></span>05 / 无限可能 · LET'S TALK</span>
+          <h2 class="outro-display">BEYOND THE <span class="accent">ORDINARY.</span></h2>
+          <p class="outro-sub">
+            如果你正在寻找一位既能梳理复杂产品逻辑、又能把品牌视觉与落地规范做扎实的 UI / 品牌设计师，欢迎直接联系我聊聊你的项目或合作机会。
+          </p>
+          <div class="outro-actions">
+            <button class="btn-primary" type="button" id="outroContactBtn">联系花花（微信扫码） ↗</button>
+            <a class="btn-ghost" href="#hero">再走一遍 ↑</a>
+          </div>
+          <p class="outro-footnote">Huahua. · 唐梅个人站 3D 交互方向 Demo（深空科技潮玩风 · 路线 B）</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Case Detail Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div class="modal-head-meta">
+          <span class="folder-badge" id="caseModalRole">UI / UX DESIGN</span>
+          <span style="font-size:13px;color:var(--text-muted);" id="caseModalPeriod">2024</span>
+        </div>
+        <button class="modal-close" type="button" id="closeCaseModal" aria-label="关闭详情">×</button>
+      </div>
+      <div class="modal-body" id="caseModalBody"></div>
+      <div class="modal-foot">
+        <button class="btn-ghost" type="button" id="modalPrevBtn">← 上一个</button>
+        <button class="btn-primary" type="button" id="modalContactBtn">对这个方向感兴趣？联系花花</button>
+        <button class="btn-ghost" type="button" id="modalNextBtn">下一个 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WeChat QR Contact Modal -->
+  <div class="modal-backdrop" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-dialog qr-dialog">
+      <div class="modal-head">
+        <span class="folder-badge">WECHAT CONTACT</span>
+        <button class="modal-close" type="button" id="closeQrModal" aria-label="关闭二维码">×</button>
+      </div>
+      <div class="qr-wrap">
+        <h3 id="qrModalTitle" style="font-size:22px;font-weight:700;">扫码添加花花微信</h3>
+        <p style="font-size:13px;color:var(--text-secondary);line-height:1.6;">
+          欢迎交流 UI / UX、品牌官网、设计系统或合作需求，备注来意即可。
+        </p>
+        <div class="qr-frame">
+          <img src="assets/works/wechat-qr-lime.png" alt="花花微信二维码" />
+        </div>
+        <span style="font-size:12px;color:var(--text-muted);">按 ESC 或点击空白处关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ============ Real Data (Synced from portfolio/src/data.ts) ============
+    const EXPERIENCES = [
+      {
+        watermark: '2021–2026',
+        period: '2021.04 - 2026.06',
+        duration: '5 年 2 个月',
+        company: '成都齐碳科技有限公司',
+        role: 'UI 设计师 · 品牌视觉',
+        points: [
+          '主导基因测序分析后台、PC 官网及数据可视化大屏的 UI 设计，将复杂生物数据与业务流程转化为清晰、高效的信息界面',
+          '参与需求与设计评审，持续优化产品框架、信息层级和关键操作路径，提升专业场景下的易用性与可读性',
+          '建立色彩、字体、图标与组件规范，统一多产品线视觉语言，提升设计复用率与跨团队协作效率',
+          '负责官网、产品包装、画册及品牌 VI 延展，确保产品端与市场端品牌体验的一致性',
+          '跟进标注切图、多端适配、上线走查全流程，与产品、研发及市场协作，保障方案高质量落地',
+        ],
+      },
+      {
+        watermark: '2018–2021',
+        period: '2018.09 - 2021.02',
+        duration: '2 年 5 个月',
+        company: '成都鑫黍网络科技有限公司',
+        role: 'UI 设计师',
+        points: [
+          '负责移动 App、H5 与 PC 端页面的 UI 视觉设计，依据产品原型与需求文档完成页面逻辑和视觉呈现',
+          '梳理页面结构、操作路径与交互细节，输出图标、控件、弹窗、列表和表单等基础组件，保持产品体验一致',
+          '输出切图、标注与开发交付文件，跟进功能测试和上线，保障设计还原质量',
+          '结合运营需求完成专题页、Banner、开屏及推广物料设计，并依据数据与用户反馈持续迭代体验',
+        ],
+      },
+    ];
+
+    const SKILLS = [
+      'PHOTOSHOP', 'ILLUSTRATOR', 'FIGMA', 'XD', 'C4D', 'AFTER EFFECTS', 'PREMIERE', 'CODEX'
+    ];
+
+    const CORE_PROJECTS = [
+      {
+        id: 'zhixing',
+        category: 'app',
+        categoryLabel: '移动 APP',
+        title: '智行通',
+        en: 'EV CHARGING APP',
+        role: 'UI / UX DESIGN',
+        period: '2024.05 - 2024.08',
+        metric: '寻桩步骤 -20% · 双端 50+ 页面',
+        cover: 'assets/works/zhixing/cover.jpg',
+        intro: '面向新能源汽车用户的一站式充电服务平台，从 0 到 1 完成产品定义、体验流程与高保真视觉设计。',
+        result: '核心寻桩步骤减少 20%，完成 Android 与 iOS 双端 50+ 高保真页面。',
+        tags: ['用户研究', '交互设计', '视觉系统', '组件规范'],
+        sections: [
+          { title: '问题与挑战', body: '围绕“找桩难、支付烦、体验差”三个高频痛点，重新梳理寻桩导航、预约充电、无感支付、进度管理与社群分享五大功能。' },
+          { title: '行动与策略', body: '以荧绿色建立高识别度品牌视觉，底部标签栏结合情境化浮窗，压缩主路径层级，并为充电状态与支付成功等关键节点补充微动效反馈。' },
+          { title: '协作与结果', body: '通过设计评审、标注切图、多版本适配和上线走查，与产品及开发共同保障落地质量；可用性测试后，核心寻桩流程效率得到明显提升。' },
+        ],
+        images: Array.from({ length: 15 }, (_, i) => `assets/works/zhixing/page-${String(i + 1).padStart(2, '0')}.webp`),
+      },
+      {
+        id: 'qitan',
+        category: 'web',
+        categoryLabel: '品牌官网',
+        title: '齐碳科技官网',
+        en: 'BIOTECH BRAND WEBSITE',
+        role: 'UI / VISUAL DESIGN',
+        period: '2024.01 - 2024.06',
+        metric: '科研级品牌官网 · 全栏目重构',
+        cover: 'assets/works/selected-work/biotech.jpg',
+        intro: '面向纳米孔基因测序技术与产品传播，对齐碳科技官网进行视觉与信息架构设计，系统呈现产品能力、企业品牌及生命科学应用场景。',
+        result: '完成首页、产品、公司介绍、品牌理念、发展历程与应用领域等核心页面，形成兼具科研可信度与品牌识别度的官网体验。',
+        tags: ['品牌官网', '信息架构', '产品展示', '视觉设计'],
+        sections: [
+          { title: '信息架构', body: '围绕首页、产品、关于齐碳、应用、新闻与联系等栏目组织官网内容，将 QNome-3841 测序仪参数、公司介绍及应用能力放入清晰的浏览路径。' },
+          { title: '视觉策略', body: '首页以深海蓝、粒子网格和纳米孔意象建立前沿科技氛围；产品与企业页面切换至高留白浅色界面，以蓝色数据和精密图形强化专业、可靠的品牌感知。' },
+          { title: '内容呈现', body: '通过产品参数、公司使命、企业价值观、发展历程和应用全景等页面，完整覆盖从技术产品到企业品牌的叙事，并保持中英文标题、导航与视觉语言一致。' },
+        ],
+        images: Array.from({ length: 10 }, (_, i) => `assets/works/qitan/page-${String(i + 1).padStart(2, '0')}.png`),
+      },
+      {
+        id: 'rest',
+        category: 'app',
+        categoryLabel: '移动 APP',
+        title: 'REST 活动票务 APP',
+        en: 'EVENT DISCOVERY & TICKETING',
+        role: 'UI / UX DESIGN',
+        period: '2024 · 3 MONTHS',
+        metric: '完整购票闭环 · 组件规范体系',
+        cover: 'assets/works/selected-work/events-app.jpg',
+        intro: '面向华语地区演出与活动用户的一站式发现及购票平台，覆盖音乐会、艺术展览、专业研讨会与体育赛事等多元内容。',
+        result: '完成从活动发现、搜索收藏、附近地图、选座预约、订单支付到电子票凭证的完整体验，并建立统一的品牌与组件规范。',
+        tags: ['用户研究', '信息架构', '购票流程', '视觉系统'],
+        sections: [
+          { title: '体验策略', body: '围绕活动发现与购票决策重新组织内容层级，通过分类入口、智能搜索、个性化推荐与清晰的活动卡片，让用户更快找到感兴趣的演出和活动。' },
+          { title: '核心流程', body: '串联注册登录、搜索详情、附近地图、收藏、选座预约、订单确认、支付成功与电子票凭证等关键节点，形成连续、可预期的完整购票体验。' },
+          { title: '视觉系统', body: '以紫、粉、蓝渐变建立鲜明的年轻化品牌识别，结合 Poppins 字体、圆角卡片、REST 标志与统一组件规范，兼顾内容丰富度和界面一致性。' },
+        ],
+        images: Array.from({ length: 11 }, (_, i) => `assets/works/rest/page-${String(i + 1).padStart(2, '0')}.png`),
+      },
+      {
+        id: 'graphic-design',
+        category: 'graphic',
+        categoryLabel: '平面与 IP',
+        title: '平面设计 · 吉祥物与标志',
+        en: 'MASCOT & LOGO DESIGN',
+        role: 'GRAPHIC DESIGN',
+        period: '2020',
+        metric: '双品牌视觉识别 · 吉祥物与标志',
+        cover: 'assets/works/graphic/mascot/3.jpg',
+        intro: '由两个独立品牌项目组成的平面设计展示，依次呈现 RICH 省钱计划吉祥物设计与零禁俱乐部 Logo 设计。',
+        result: '从角色设定、表情动作和场景延展，到标志结构、色彩语言与品牌应用，完整展示两套视觉形象的建立与落地。',
+        tags: ['吉祥物设计', '角色延展', 'Logo 设计', '品牌应用'],
+        sections: [
+          { title: 'RICH 省钱计划吉祥物', body: '围绕“省钱计划”主题塑造鲜明的潮流角色，通过造型比例、表情动作、服饰细节和高对比色彩建立识别度，并延展至表情、海报及户外场景。' },
+          { title: '零禁俱乐部 Logo', body: '以零禁俱乐部的年轻潮流定位为核心，将字母与几何图形整合为简洁标志，配合黑橙主色与摄影排版，形成适用于海报、服饰和社群传播的品牌语言。' },
+        ],
+        images: [
+          ...Array.from({ length: 10 }, (_, i) => `assets/works/graphic/mascot/${i + 1}.jpg`),
+          ...Array.from({ length: 8 }, (_, i) => `assets/works/graphic/logo/${i + 1}.jpg`),
+        ],
+      },
+    ];
+
+    const POSTER_WORKS = Array.from({ length: 8 }, (_, idx) => {
+      const n = String(idx + 1).padStart(2, '0');
+      return {
+        id: `poster-${n}`,
+        category: 'poster',
+        categoryLabel: '视觉海报',
+        title: `视觉海报 ${n}`,
+        en: `VISUAL POSTER ${n}`,
+        role: 'VISUAL / POSTER DESIGN',
+        period: 'SELECTED VISUAL',
+        metric: '品牌与活动主视觉表达',
+        cover: `assets/works/posters/${n}.jpg`,
+        intro: '品牌活动与商业推广视觉海报精选，聚焦信息层级、构图张力与多材质光影氛围控制。',
+        result: '商业结果数据暂缺（视觉作品集展示项）。',
+        tags: ['主视觉', '海报设计', '版式排版'],
+        sections: [],
+        images: [`assets/works/posters/${n}.jpg`],
+      };
+    });
+
+    const ALL_WORKS = [...CORE_PROJECTS, ...POSTER_WORKS];
+
+    const CATEGORIES = [
+      { id: 'all', num: '01', label: '全部', count: ALL_WORKS.length },
+      { id: 'app', num: '02', label: '移动 APP', count: ALL_WORKS.filter(w => w.category === 'app').length },
+      { id: 'web', num: '03', label: '品牌官网', count: ALL_WORKS.filter(w => w.category === 'web').length },
+      { id: 'graphic', num: '04', label: '平面与 IP', count: ALL_WORKS.filter(w => w.category === 'graphic').length },
+      { id: 'poster', num: '05', label: '视觉海报', count: ALL_WORKS.filter(w => w.category === 'poster').length },
+    ];
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ============ 1. Scroll-Driven Scene & Progress ============
+    const chapters = Array.from(document.querySelectorAll('.chapter'));
+    const scenes = {
+      hero: document.getElementById('scene-hero'),
+      bio: document.getElementById('scene-hero'),
+      folder: document.getElementById('scene-hero'),
+      works: document.getElementById('scene-works'),
+      outro: document.getElementById('scene-outro'),
+    };
+    const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+    const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+    const scrollProgressEl = document.getElementById('scrollProgress');
+    let activeChapterId = 'hero';
+
+    function setActiveChapter(id) {
+      if (!scenes[id] || activeChapterId === id) return;
+      activeChapterId = id;
+      const activeSceneEl = scenes[id];
+      const uniqueSceneEls = new Set(Object.values(scenes));
+      uniqueSceneEls.forEach((el) => {
+        el.classList.toggle('is-active', el === activeSceneEl);
+      });
+      navLinks.forEach(a => a.classList.toggle('active', a.dataset.chapter === id));
+      railDots.forEach(d => d.classList.toggle('active', d.dataset.chapter === id));
+    }
+
+    const chapterObserver = new IntersectionObserver(
+      (entries) => {
+        let best = null;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!best || entry.intersectionRatio > best.intersectionRatio) {
+              best = entry;
+            }
+          }
+        });
+        if (best) {
+          setActiveChapter(best.target.dataset.scene);
+        }
+      },
+      { threshold: [0.3, 0.55, 0.8] }
+    );
+    chapters.forEach(ch => chapterObserver.observe(ch));
+
+    // ============ 2. Unified One-Shot Stage: 01 Gaze → 01→02 Step & Present → 02→03 Walk & Sit ============
+    const heroSectionEl = document.getElementById('hero');
+    const bioSectionEl = document.getElementById('bio');
+    const folderSectionEl = document.getElementById('folder');
+    const heroGazeWrap = document.getElementById('heroGazeWrap');
+    const heroCursorGlow = document.getElementById('heroCursorGlow');
+    const heroGazeCanvas = document.getElementById('heroGazeCanvas');
+    const heroCtx = heroGazeCanvas.getContext('2d', { alpha: false });
+    const gazeDot = document.getElementById('gazeDot');
+    const gazeLabel = document.getElementById('gazeLabel');
+    const pupils = Array.from(document.querySelectorAll('.eye-pupil'));
+
+    const TOTAL_FRAMES = 60;
+    const CENTER_FRAME_INDEX = 30;
+    const gazeFrames = new Array(TOTAL_FRAMES).fill(null);
+    const heroToBioFrames = new Array(TOTAL_FRAMES).fill(null);
+    const bioToFolderFrames = new Array(TOTAL_FRAMES).fill(null);
+    let bioStillImg = null;
+    let folderStillImg = null;
+
+    let lastDrawnKey = '';
+    let canvasNeedsRedraw = true;
+    let canvasReady = false;
+
+    let targetNx = 0;
+    let targetNy = 0;
+    let smoothNx = 0;
+    let smoothNy = 0;
+
+    let heroToBioTarget = 0;
+    let heroToBioSmooth = 0;
+    let bioToFolderTarget = 0;
+    let bioToFolderSmooth = 0;
+
+    function resizeHeroCanvas() {
+      const rect = heroGazeWrap.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (heroGazeCanvas.width !== w || heroGazeCanvas.height !== h) {
+        heroGazeCanvas.width = w;
+        heroGazeCanvas.height = h;
+        canvasNeedsRedraw = true;
+      }
+    }
+
+    function drawCoverFrame(img) {
+      if (!img || !img.naturalWidth || !heroCtx) return;
+      const cw = heroGazeCanvas.width;
+      const ch = heroGazeCanvas.height;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+
+      // Smart framing: avoid over-zooming on taller viewports so sunglasses & white cat stay crisp and unclipped
+      const coverScale = Math.max(cw / iw, ch / ih);
+      const containScale = Math.min(cw / iw, ch / ih);
+      const isTallerViewport = (cw / ch) < (iw / ih);
+      const scale = isTallerViewport
+        ? Math.min(coverScale, containScale * 1.32)
+        : coverScale;
+
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (cw - dw) * 0.5;
+      const navSafeTop = ch * 0.06;
+      const dy = dh >= ch
+        ? Math.min(0, Math.max(ch - dh, (ch - dh) * 0.08))
+        : Math.max(navSafeTop, (ch - dh) * 0.52);
+
+      heroCtx.fillStyle = '#050e15';
+      heroCtx.fillRect(0, 0, cw, ch);
+
+      heroCtx.imageSmoothingEnabled = true;
+      heroCtx.imageSmoothingQuality = 'high';
+      heroCtx.drawImage(img, dx, dy, dw, dh);
+
+      if (dy > 0) {
+        const topGrad = heroCtx.createLinearGradient(0, dy, 0, dy + dh * 0.14);
+        topGrad.addColorStop(0, '#050e15');
+        topGrad.addColorStop(1, 'rgba(5, 14, 21, 0)');
+        heroCtx.fillStyle = topGrad;
+        heroCtx.fillRect(0, dy - 1, cw, dh * 0.14 + 2);
+      }
+      if (dy + dh < ch) {
+        const botStart = dy + dh - dh * 0.16;
+        const botGrad = heroCtx.createLinearGradient(0, botStart, 0, dy + dh);
+        botGrad.addColorStop(0, 'rgba(5, 14, 21, 0)');
+        botGrad.addColorStop(1, '#050e15');
+        heroCtx.fillStyle = botGrad;
+        heroCtx.fillRect(0, botStart, cw, dh * 0.16 + 2);
+      }
+      if (dx > 0) {
+        const leftGrad = heroCtx.createLinearGradient(dx, 0, dx + dw * 0.1, 0);
+        leftGrad.addColorStop(0, '#050e15');
+        leftGrad.addColorStop(1, 'rgba(5, 14, 21, 0)');
+        heroCtx.fillStyle = leftGrad;
+        heroCtx.fillRect(dx - 1, 0, dw * 0.1 + 2, ch);
+
+        const rightStart = dx + dw - dw * 0.1;
+        const rightGrad = heroCtx.createLinearGradient(rightStart, 0, dx + dw, 0);
+        rightGrad.addColorStop(0, 'rgba(5, 14, 21, 0)');
+        rightGrad.addColorStop(1, '#050e15');
+        heroCtx.fillStyle = rightGrad;
+        heroCtx.fillRect(rightStart, 0, dw * 0.1 + 2, ch);
+      }
+    }
+
+    function findNearestFrame(arr, targetIdx) {
+      if (arr[targetIdx]) return targetIdx;
+      for (let offset = 1; offset < arr.length; offset++) {
+        if (targetIdx - offset >= 0 && arr[targetIdx - offset]) return targetIdx - offset;
+        if (targetIdx + offset < arr.length && arr[targetIdx + offset]) return targetIdx + offset;
+      }
+      return -1;
+    }
+
+    function updateStoryScrollTargets() {
+      if (!heroSectionEl || !bioSectionEl || !folderSectionEl) return;
+      const y = window.scrollY;
+
+      // Segment 1: 01 Hero → 02 Bio (smooth step right & present)
+      const hStart = heroSectionEl.offsetTop + 40;
+      const hEnd = Math.max(hStart + 200, bioSectionEl.offsetTop + window.innerHeight * 0.02);
+      heroToBioTarget = Math.max(0, Math.min(1, (y - hStart) / (hEnd - hStart)));
+
+      // Segment 2: 02 Bio → 03 Folder (walk forward & sit with unhurried second-half pacing)
+      const bioRect = bioSectionEl.getBoundingClientRect();
+      const bStart = bioSectionEl.offsetTop + Math.min(80, bioRect.height * 0.08);
+      const bEnd = Math.max(bStart + 240, folderSectionEl.offsetTop + window.innerHeight * 0.08);
+      const rawB = Math.max(0, Math.min(1, (y - bStart) / (bEnd - bStart)));
+      bioToFolderTarget = rawB < 0.42
+        ? (rawB / 0.42) * 0.56
+        : 0.56 + ((rawB - 0.42) / 0.58) * 0.44;
+    }
+
+    function updateScrollProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 0;
+      scrollProgressEl.style.width = `${pct}%`;
+      updateStoryScrollTargets();
+    }
+    window.addEventListener('scroll', updateScrollProgress, { passive: true });
+
+    // Staged priority preloader: Wave 1 (Hero gaze) loads exclusively first so initial interaction is instant;
+    // Wave 2 (2K rest stills + 01→02) & Wave 3 (02→03) preload silently once Hero coarse keyframes are ready.
+    function preloadSequence(dir, targetArr, priorityFirst, onCoarseReady) {
+      const order = [];
+      if (typeof priorityFirst === 'number') order.push(priorityFirst);
+      const coarseSet = new Set(order);
+      for (let i = 0; i < TOTAL_FRAMES; i += 4) {
+        if (!order.includes(i)) {
+          order.push(i);
+          coarseSet.add(i);
+        }
+      }
+      for (let i = 0; i < TOTAL_FRAMES; i++) {
+        if (!order.includes(i)) order.push(i);
+      }
+
+      let coarseLoaded = 0;
+      let coarseFired = false;
+      const fireCoarse = () => {
+        if (!coarseFired && typeof onCoarseReady === 'function') {
+          coarseFired = true;
+          onCoarseReady();
+        }
+      };
+
+      order.forEach((idx) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = `${dir}/frame-${String(idx).padStart(2, '0')}.webp`;
+        img.onload = () => {
+          targetArr[idx] = img;
+          canvasNeedsRedraw = true;
+          if (!canvasReady && targetArr === gazeFrames && idx === CENTER_FRAME_INDEX) {
+            canvasReady = true;
+            resizeHeroCanvas();
+            drawCoverFrame(img);
+            lastDrawnKey = `gaze-${CENTER_FRAME_INDEX}`;
+            heroGazeCanvas.classList.add('is-ready');
+          }
+          if (coarseSet.has(idx)) {
+            coarseLoaded++;
+            if (coarseLoaded >= coarseSet.size) fireCoarse();
+          }
+        };
+      });
+
+      if (typeof onCoarseReady === 'function') {
+        setTimeout(fireCoarse, 900);
+      }
+    }
+
+    (function preloadAllStoryAssets() {
+      let wave2Started = false;
+      function startWave2And3() {
+        if (wave2Started) return;
+        wave2Started = true;
+
+        // Ultra-crisp native 2K rest stills for Chapters 02 & 03
+        const sBio = new Image();
+        sBio.decoding = 'async';
+        sBio.src = 'assets/ip/ip-bio-present.jpg';
+        sBio.onload = () => { bioStillImg = sBio; canvasNeedsRedraw = true; };
+
+        const sFolder = new Image();
+        sFolder.decoding = 'async';
+        sFolder.src = 'assets/ip/ip-sofa-laptop.jpg';
+        sFolder.onload = () => { folderStillImg = sFolder; canvasNeedsRedraw = true; };
+
+        // Wave 2: 01→02 sequence, then Wave 3: 02→03 sequence
+        preloadSequence('assets/ip/hero-to-bio', heroToBioFrames, 0, () => {
+          preloadSequence('assets/ip/bio-to-folder', bioToFolderFrames, 0);
+        });
+      }
+
+      // Wave 1: Hero gaze sequence takes 100% initial bandwidth priority
+      preloadSequence('assets/ip/gaze-frames', gazeFrames, CENTER_FRAME_INDEX, startWave2And3);
+    })();
+
+    resizeHeroCanvas();
+    updateScrollProgress();
+    heroToBioSmooth = heroToBioTarget;
+    bioToFolderSmooth = bioToFolderTarget;
+    window.addEventListener('resize', () => {
+      resizeHeroCanvas();
+      updateStoryScrollTargets();
+    }, { passive: true });
+
+    function getGazeLabelText(nx) {
+      if (nx <= -0.55) return '向左看';
+      if (nx <= -0.18) return '微左看';
+      if (nx >= 0.55) return '向右看';
+      if (nx >= 0.18) return '微右看';
+      return '正视';
+    }
+
+    function handlePointerMove(clientX, clientY) {
+      const pctX = (clientX / window.innerWidth) * 100;
+      const pctY = (clientY / window.innerHeight) * 100;
+      targetNx = Math.max(-1, Math.min(1, (clientX / window.innerWidth) * 2 - 1));
+      targetNy = Math.max(-1, Math.min(1, (clientY / window.innerHeight) * 2 - 1));
+
+      gazeDot.style.left = `${50 + targetNx * 32}%`;
+      gazeDot.style.top = `${50 + targetNy * 32}%`;
+      gazeLabel.textContent = getGazeLabelText(targetNx);
+      if (heroCursorGlow) {
+        heroCursorGlow.style.background = `radial-gradient(460px circle at ${pctX.toFixed(1)}% ${pctY.toFixed(1)}%, rgba(201, 255, 50, 0.13), transparent 60%)`;
+      }
+
+      pupils.forEach((pupil) => {
+        const rect = pupil.parentElement.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const angle = Math.atan2(clientY - cy, clientX - cx);
+        const dist = Math.min(6, Math.hypot(clientX - cx, clientY - cy) / 45);
+        const px = Math.cos(angle) * dist;
+        const py = Math.sin(angle) * dist;
+        pupil.style.transform = `translate(${px}px, ${py}px)`;
+      });
+    }
+
+    // Unified 60fps render loop for Chapters 01 → 02 → 03
+    function animateUnifiedStoryStage() {
+      smoothNx += (targetNx - smoothNx) * 0.13;
+      smoothNy += (targetNy - smoothNy) * 0.1;
+
+      const d1 = heroToBioTarget - heroToBioSmooth;
+      heroToBioSmooth = Math.abs(d1) > 0.0004 ? heroToBioSmooth + d1 * 0.08 : heroToBioTarget;
+
+      const d2 = bioToFolderTarget - bioToFolderSmooth;
+      const ease2 = bioToFolderSmooth > 0.5 ? 0.068 : 0.095;
+      bioToFolderSmooth = Math.abs(d2) > 0.0004 ? bioToFolderSmooth + d2 * ease2 : bioToFolderTarget;
+
+      if (activeChapterId === 'hero' || activeChapterId === 'bio' || activeChapterId === 'folder' || canvasNeedsRedraw) {
+        let imgToDraw = null;
+        let drawKey = '';
+        let parallaxWeight = 0;
+
+        if (prefersReducedMotion) {
+          if (activeChapterId === 'folder' && folderStillImg) {
+            imgToDraw = folderStillImg;
+            drawKey = 'still-folder';
+          } else if (activeChapterId === 'bio' && bioStillImg) {
+            imgToDraw = bioStillImg;
+            drawKey = 'still-bio';
+          } else {
+            const idx = findNearestFrame(gazeFrames, CENTER_FRAME_INDEX);
+            if (idx !== -1) {
+              imgToDraw = gazeFrames[idx];
+              drawKey = `gaze-${idx}`;
+            }
+          }
+        } else if (bioToFolderSmooth >= 0.985 && folderStillImg) {
+          // Chapter 03 at rest: native 2K ultra-HD Sofa still
+          imgToDraw = folderStillImg;
+          drawKey = 'still-folder';
+        } else if (bioToFolderSmooth > 0.015) {
+          // Chapter 02 → 03 scroll scrub: walk forward & sit with laptop
+          const desired = Math.round(bioToFolderSmooth * (TOTAL_FRAMES - 1));
+          const idx = findNearestFrame(bioToFolderFrames, Math.max(0, Math.min(TOTAL_FRAMES - 1, desired)));
+          if (idx !== -1) {
+            imgToDraw = bioToFolderFrames[idx];
+            drawKey = `b2f-${idx}`;
+          } else if (bioStillImg) {
+            imgToDraw = bioStillImg;
+            drawKey = 'still-bio';
+          }
+        } else if (heroToBioSmooth >= 0.985 && bioStillImg) {
+          // Chapter 02 at rest: native 2K ultra-HD Bio still
+          imgToDraw = bioStillImg;
+          drawKey = 'still-bio';
+        } else if (heroToBioSmooth > 0.012) {
+          // Chapter 01 → 02 scroll scrub: smoothly recenter any off-axis gaze first, then step right & present
+          parallaxWeight = Math.max(0, 1 - heroToBioSmooth * 5);
+          const recenterFactor = Math.max(0, 1 - heroToBioSmooth / 0.14);
+          const recenteredNx = smoothNx * recenterFactor;
+
+          if (heroToBioSmooth < 0.14 && Math.abs(recenteredNx) > 0.06) {
+            const desiredGaze = Math.round(((recenteredNx + 1) * 0.5) * (TOTAL_FRAMES - 1));
+            const idx = findNearestFrame(gazeFrames, Math.max(0, Math.min(TOTAL_FRAMES - 1, desiredGaze)));
+            if (idx !== -1) {
+              imgToDraw = gazeFrames[idx];
+              drawKey = `gaze-${idx}`;
+            }
+          } else {
+            const mappedT = Math.max(0, Math.min(1, (heroToBioSmooth - 0.06) / 0.925));
+            const desired = Math.round(mappedT * (TOTAL_FRAMES - 1));
+            const idx = findNearestFrame(heroToBioFrames, Math.max(0, Math.min(TOTAL_FRAMES - 1, desired)));
+            if (idx !== -1) {
+              imgToDraw = heroToBioFrames[idx];
+              drawKey = `h2b-${idx}`;
+            }
+          }
+        } else {
+          // Chapter 01 at rest: 60-frame continuous mouse gaze tracking
+          parallaxWeight = 1;
+          const desired = Math.round(((smoothNx + 1) * 0.5) * (TOTAL_FRAMES - 1));
+          const idx = findNearestFrame(gazeFrames, Math.max(0, Math.min(TOTAL_FRAMES - 1, desired)));
+          if (idx !== -1) {
+            imgToDraw = gazeFrames[idx];
+            drawKey = `gaze-${idx}`;
+          }
+        }
+
+        if (imgToDraw && (drawKey !== lastDrawnKey || canvasNeedsRedraw)) {
+          drawCoverFrame(imgToDraw);
+          lastDrawnKey = drawKey;
+          canvasNeedsRedraw = false;
+          if (!canvasReady) {
+            canvasReady = true;
+            heroGazeCanvas.classList.add('is-ready');
+          }
+        }
+
+        if (!prefersReducedMotion) {
+          const tx = -smoothNx * 10 * parallaxWeight;
+          const ty = -smoothNy * 9 * parallaxWeight;
+          const ry = smoothNx * 2.4 * parallaxWeight;
+          const rx = -smoothNy * 2.8 * parallaxWeight;
+          heroGazeWrap.style.transform = parallaxWeight > 0.001
+            ? `perspective(1200px) translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`
+            : 'none';
+        }
+      }
+
+      requestAnimationFrame(animateUnifiedStoryStage);
+    }
+    requestAnimationFrame(animateUnifiedStoryStage);
+
+    window.addEventListener('pointermove', (e) => {
+      handlePointerMove(e.clientX, e.clientY);
+    }, { passive: true });
+
+    // Gently recenter when cursor leaves the viewport
+    document.addEventListener('mouseleave', () => {
+      targetNx = 0;
+      targetNy = 0;
+      gazeDot.style.left = '50%';
+      gazeDot.style.top = '50%';
+      gazeLabel.textContent = '正视';
+    });
+
+    // ============ 2B. Opening A: 0.9s Cinematic Curtain Reveal ============
+    (function initOpeningReveal() {
+      const curtain = document.getElementById('introCurtain');
+      const barFill = document.getElementById('introBarFill');
+      const pctEl = document.getElementById('introPct');
+      if (!curtain || prefersReducedMotion) {
+        document.body.classList.add('is-revealed');
+        if (curtain) curtain.remove();
+        return;
+      }
+
+      const startTime = performance.now();
+      const minDuration = 580; // Crisp, purposeful ~0.6s brand signature before lift
+      const maxDuration = 950;
+      let finished = false;
+
+      function finishReveal() {
+        if (finished) return;
+        finished = true;
+        if (barFill) barFill.style.width = '100%';
+        if (pctEl) pctEl.textContent = '100%';
+        requestAnimationFrame(() => {
+          curtain.classList.add('is-done');
+          document.body.classList.add('is-revealed');
+          setTimeout(() => { curtain.remove(); }, 720);
+        });
+      }
+
+      function tickIntro(now) {
+        if (finished) return;
+        const elapsed = now - startTime;
+        const timeProgress = Math.min(1, elapsed / minDuration);
+        const eased = 1 - Math.pow(1 - timeProgress, 3);
+        const pct = Math.min(99, Math.round(eased * 96));
+        if (barFill) barFill.style.width = `${pct}%`;
+        if (pctEl) pctEl.textContent = `${String(pct).padStart(2, '0')}%`;
+
+        if ((elapsed >= minDuration && canvasReady) || elapsed >= maxDuration) {
+          finishReveal();
+          return;
+        }
+        requestAnimationFrame(tickIntro);
+      }
+      requestAnimationFrame(tickIntro);
+    })();
+
+    // ============ 2C. Cursor A: 60fps Lime Magnetic Halo + Context Pill Cursor ============
+    (function initCustomCursor() {
+      if (prefersReducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      const dot = document.getElementById('cursorDot');
+      const ring = document.getElementById('cursorRing');
+      const pillLabel = document.getElementById('cursorPillLabel');
+      if (!dot || !ring || !pillLabel) return;
+
+      let mouseX = window.innerWidth * 0.5;
+      let mouseY = window.innerHeight * 0.5;
+      let ringX = mouseX;
+      let ringY = mouseY;
+      let isVisible = false;
+      let isDown = false;
+      let currentMode = 'default'; // 'default' | 'pointer' | 'pill'
+
+      function setCursorState(mode, labelText) {
+        if (mode === currentMode && (!labelText || pillLabel.textContent === labelText)) return;
+        currentMode = mode;
+        ring.classList.toggle('is-pointer', mode === 'pointer');
+        dot.classList.toggle('is-pointer', mode === 'pointer');
+        ring.classList.toggle('is-pill', mode === 'pill');
+        dot.classList.toggle('is-pill', mode === 'pill');
+        if (labelText !== undefined) pillLabel.textContent = labelText;
+      }
+
+      function inspectTarget(el) {
+        if (!el || !(el instanceof Element)) {
+          setCursorState('default', '');
+          return;
+        }
+        // Context-aware pill targets (checked from most specific to container)
+        if (el.closest('#navContactBtn, #outroContactBtn, #modalContactBtn')) {
+          setCursorState('pill', 'SAY HI');
+          return;
+        }
+        if (el.closest('.folder-mini-card, .work-card')) {
+          setCursorState('pill', 'VIEW ↗');
+          return;
+        }
+        const folderEl = el.closest('#folderUnit');
+        if (folderEl) {
+          const isOpen = folderEl.classList.contains('is-open');
+          setCursorState('pill', isOpen ? 'CLOSE ×' : 'OPEN ↗');
+          return;
+        }
+        if (el.closest('a, button, [role="button"], .bio-tab, .filter-pill, .rail-dot')) {
+          setCursorState('pointer', '');
+          return;
+        }
+        if (el.closest('#carouselShell')) {
+          setCursorState('pill', 'DRAG');
+          return;
+        }
+        setCursorState('default', '');
+      }
+
+      window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!isVisible) {
+          isVisible = true;
+          ringX = mouseX;
+          ringY = mouseY;
+          document.body.classList.add('has-custom-cursor');
+          dot.classList.add('is-visible');
+          ring.classList.add('is-visible');
+        }
+        dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) scale(${isDown ? 0.72 : 1})`;
+        inspectTarget(e.target);
+      }, { passive: true });
+
+      window.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+        isDown = true;
+        ring.classList.add('is-down');
+        dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) scale(0.72)`;
+
+        // Crisp neon-lime click ripple
+        const ripple = document.createElement('span');
+        ripple.className = 'cursor-ripple';
+        ripple.style.setProperty('--rx', `${e.clientX}px`);
+        ripple.style.setProperty('--ry', `${e.clientY}px`);
+        document.body.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 500);
+      }, { passive: true });
+
+      window.addEventListener('pointerup', () => {
+        isDown = false;
+        ring.classList.remove('is-down');
+        dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) scale(1)`;
+      }, { passive: true });
+
+      document.addEventListener('mouseleave', () => {
+        isVisible = false;
+        dot.classList.remove('is-visible');
+        ring.classList.remove('is-visible');
+      });
+
+      function animateCursorRing() {
+        ringX += (mouseX - ringX) * 0.18;
+        ringY += (mouseY - ringY) * 0.18;
+        const scale = isDown ? 0.86 : 1;
+        ring.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0) scale(${scale})`;
+        requestAnimationFrame(animateCursorRing);
+      }
+      requestAnimationFrame(animateCursorRing);
+    })();
+
+    // ============ 3. Biography Timeline Switcher ============
+    const bioWatermark = document.getElementById('bioWatermark');
+    const bioCard = document.getElementById('bioCard');
+    const bioTabs = Array.from(document.querySelectorAll('.bio-tab'));
+    const skillsRow = document.getElementById('skillsRow');
+
+    skillsRow.innerHTML = SKILLS.map(s => `<span class="skill-chip">${s}</span>`).join('');
+
+    function renderBio(index) {
+      const exp = EXPERIENCES[index];
+      bioWatermark.textContent = exp.watermark;
+      bioCard.innerHTML = `
+        <div class="bio-card-head">
+          <div>
+            <h3 class="bio-company">${exp.company}</h3>
+            <div class="bio-role">${exp.role}</div>
+          </div>
+          <span class="bio-duration">${exp.period} · ${exp.duration}</span>
+        </div>
+        <ul class="bio-points">
+          ${exp.points.map(p => `<li>${p}</li>`).join('')}
+        </ul>
+      `;
+      bioTabs.forEach((tab, idx) => {
+        const isActive = idx === index;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', String(isActive));
+      });
+    }
+
+    bioTabs.forEach((tab) => {
+      tab.addEventListener('click', () => renderBio(Number(tab.dataset.exp)));
+    });
+    renderBio(0);
+
+    // ============ 4. Interactive 3D Portfolio Folder ============
+    const folderUnit = document.getElementById('folderUnit');
+    const folderCards = document.getElementById('folderCards');
+    const folderStateHint = document.getElementById('folderStateHint');
+    const toggleFolderBtn = document.getElementById('toggleFolderBtn');
+
+    folderCards.innerHTML = CORE_PROJECTS.map((proj) => `
+      <div class="folder-mini-card" data-work-id="${proj.id}" title="查看 ${proj.title}">
+        <img src="${proj.cover}" alt="${proj.title}" loading="lazy" />
+        <div class="folder-mini-label">
+          <span>${proj.title}</span>
+          <span>查看 ↗</span>
+        </div>
+      </div>
+    `).join('');
+
+    function toggleFolder(forceState) {
+      const next = typeof forceState === 'boolean' ? forceState : !folderUnit.classList.contains('is-open');
+      folderUnit.classList.toggle('is-open', next);
+      folderUnit.setAttribute('aria-expanded', String(next));
+      folderStateHint.textContent = next ? '点击卡片看详情 / 点击收起' : '点击展开 ↗';
+    }
+
+    folderUnit.addEventListener('click', (e) => {
+      const card = e.target.closest('.folder-mini-card');
+      if (card && folderUnit.classList.contains('is-open')) {
+        e.stopPropagation();
+        openCaseModalById(card.dataset.workId);
+        return;
+      }
+      toggleFolder();
+    });
+
+    folderUnit.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFolder();
+      }
+    });
+
+    toggleFolderBtn.addEventListener('click', () => toggleFolder());
+
+    // ============ 5. Selected Works 3D Perspective Carousel ============
+    const worksFiltersEl = document.getElementById('worksFilters');
+    const carouselTrack = document.getElementById('carouselTrack');
+    const carouselCounter = document.getElementById('carouselCounter');
+    const prevWorkBtn = document.getElementById('prevWorkBtn');
+    const nextWorkBtn = document.getElementById('nextWorkBtn');
+    const openCurrentWorkBtn = document.getElementById('openCurrentWorkBtn');
+
+    let currentCategory = 'all';
+    let filteredWorks = [...ALL_WORKS];
+    let currentWorkIndex = 0;
+
+    function renderFilters() {
+      worksFiltersEl.innerHTML = CATEGORIES.map(cat => `
+        <button class="filter-btn ${cat.id === currentCategory ? 'active' : ''}" type="button" data-cat="${cat.id}">
+          <span>${cat.num} ${cat.label}</span>
+          <span class="count">${String(cat.count).padStart(2, '0')}</span>
+        </button>
+      `).join('');
+
+      worksFiltersEl.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCategory = btn.dataset.cat;
+          filteredWorks = currentCategory === 'all'
+            ? [...ALL_WORKS]
+            : ALL_WORKS.filter(w => w.category === currentCategory);
+          currentWorkIndex = 0;
+          renderFilters();
+          renderCarousel();
+        });
+      });
+    }
+
+    function renderCarousel() {
+      carouselTrack.innerHTML = filteredWorks.map((work, idx) => `
+        <article class="work-card" data-index="${idx}">
+          <div class="work-card-media">
+            <img src="${work.cover}" alt="${work.title}" loading="lazy" />
+            <span class="work-card-badge">${work.categoryLabel}</span>
+          </div>
+          <div class="work-card-body">
+            <div class="work-card-top">
+              <h3 class="work-card-title">${work.title}</h3>
+              <span class="work-card-period">${work.period}</span>
+            </div>
+            <div class="work-card-meta">
+              <span>${work.metric}</span>
+              <span class="work-card-cta">查看详情 ↗</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      carouselTrack.querySelectorAll('.work-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.dataset.index);
+          if (idx === currentWorkIndex) {
+            openCaseModal(filteredWorks, idx);
+          } else {
+            currentWorkIndex = idx;
+            updateCarouselTransforms();
+          }
+        });
+      });
+
+      updateCarouselTransforms();
+    }
+
+    function updateCarouselTransforms() {
+      const cards = Array.from(carouselTrack.querySelectorAll('.work-card'));
+      const total = cards.length;
+      carouselCounter.innerHTML = `${String(currentWorkIndex + 1).padStart(2, '0')} <span class="total">/ ${String(total).padStart(2, '0')}</span>`;
+
+      cards.forEach((card, idx) => {
+        let offset = idx - currentWorkIndex;
+        // Wrap around nicely when total >= 4
+        if (total >= 4) {
+          if (offset > total / 2) offset -= total;
+          if (offset < -total / 2) offset += total;
+        }
+
+        const abs = Math.abs(offset);
+        const isCenter = offset === 0;
+        card.classList.toggle('is-center', isCenter);
+
+        if (abs > 2) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          card.style.transform = `translate(-50%, -50%) translateX(${offset * 220}px) scale(0.7)`;
+          card.style.zIndex = '0';
+          return;
+        }
+
+        const translateX = offset * 290;
+        const translateZ = -abs * 150;
+        const rotateY = offset * -16;
+        const scale = isCenter ? 1 : abs === 1 ? 0.86 : 0.74;
+        const opacity = isCenter ? 1 : abs === 1 ? 0.62 : 0.28;
+
+        card.style.opacity = String(opacity);
+        card.style.pointerEvents = 'auto';
+        card.style.zIndex = String(20 - abs * 5);
+        card.style.filter = isCenter ? 'none' : 'brightness(0.75)';
+        card.style.transform = `translate(-50%, -50%) translateX(${translateX}px) translateZ(${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`;
+      });
+    }
+
+    function stepCarousel(delta) {
+      if (!filteredWorks.length) return;
+      currentWorkIndex = (currentWorkIndex + delta + filteredWorks.length) % filteredWorks.length;
+      updateCarouselTransforms();
+    }
+
+    prevWorkBtn.addEventListener('click', () => stepCarousel(-1));
+    nextWorkBtn.addEventListener('click', () => stepCarousel(1));
+    openCurrentWorkBtn.addEventListener('click', () => openCaseModal(filteredWorks, currentWorkIndex));
+
+    renderFilters();
+    renderCarousel();
+
+    // ============ 6. Case Detail Modal & WeChat QR Modal ============
+    const caseModal = document.getElementById('caseModal');
+    const caseModalRole = document.getElementById('caseModalRole');
+    const caseModalPeriod = document.getElementById('caseModalPeriod');
+    const caseModalBody = document.getElementById('caseModalBody');
+    const closeCaseModalBtn = document.getElementById('closeCaseModal');
+    const modalPrevBtn = document.getElementById('modalPrevBtn');
+    const modalNextBtn = document.getElementById('modalNextBtn');
+    const modalContactBtn = document.getElementById('modalContactBtn');
+
+    const qrModal = document.getElementById('qrModal');
+    const closeQrModalBtn = document.getElementById('closeQrModal');
+    const navContactBtn = document.getElementById('navContactBtn');
+    const outroContactBtn = document.getElementById('outroContactBtn');
+
+    let modalList = ALL_WORKS;
+    let modalIndex = 0;
+
+    function renderCaseModal() {
+      const item = modalList[modalIndex];
+      if (!item) return;
+      caseModalRole.textContent = item.role;
+      caseModalPeriod.textContent = `${item.period} · ${item.en}`;
+
+      const sectionsHtml = item.sections && item.sections.length
+        ? `<div class="modal-sections">
+            ${item.sections.map(sec => `
+              <div class="modal-section-card">
+                <h4>${sec.title}</h4>
+                <p>${sec.body}</p>
+              </div>
+            `).join('')}
+          </div>`
+        : '';
+
+      caseModalBody.innerHTML = `
+        <div>
+          <h3 class="modal-title" id="caseModalTitle">${item.title}</h3>
+          <p class="modal-intro" style="margin-top:10px;">${item.intro}</p>
+          <div class="skills-row" style="margin-top:14px;">
+            ${item.tags.map(t => `<span class="skill-chip">${t}</span>`).join('')}
+          </div>
+        </div>
+        <div class="modal-result-box">
+          <strong>结果与交付</strong>${item.result}
+        </div>
+        ${sectionsHtml}
+        <div class="modal-gallery">
+          ${item.images.map((src, i) => `<img src="${src}" alt="${item.title} 展示图 ${i + 1}" loading="lazy" />`).join('')}
+        </div>
+      `;
+      caseModalBody.scrollTop = 0;
+    }
+
+    function openCaseModal(list, idx) {
+      modalList = list;
+      modalIndex = idx;
+      renderCaseModal();
+      caseModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openCaseModalById(id) {
+      const idx = ALL_WORKS.findIndex(w => w.id === id);
+      if (idx !== -1) openCaseModal(ALL_WORKS, idx);
+    }
+
+    function closeCaseModal() {
+      caseModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    function openQrModal() {
+      closeCaseModal();
+      qrModal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeQrModal() {
+      qrModal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    }
+
+    closeCaseModalBtn.addEventListener('click', closeCaseModal);
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) closeCaseModal();
+    });
+    modalPrevBtn.addEventListener('click', () => {
+      modalIndex = (modalIndex - 1 + modalList.length) % modalList.length;
+      renderCaseModal();
+    });
+    modalNextBtn.addEventListener('click', () => {
+      modalIndex = (modalIndex + 1) % modalList.length;
+      renderCaseModal();
+    });
+    modalContactBtn.addEventListener('click', openQrModal);
+
+    navContactBtn.addEventListener('click', openQrModal);
+    outroContactBtn.addEventListener('click', openQrModal);
+    closeQrModalBtn.addEventListener('click', closeQrModal);
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) closeQrModal();
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (qrModal.classList.contains('is-open')) closeQrModal();
+        else if (caseModal.classList.contains('is-open')) closeCaseModal();
+        return;
+      }
+      if (caseModal.classList.contains('is-open')) {
+        if (e.key === 'ArrowLeft') modalPrevBtn.click();
+        if (e.key === 'ArrowRight') modalNextBtn.click();
+      } else if (activeChapterId === 'works') {
+        if (e.key === 'ArrowLeft') stepCarousel(-1);
+        if (e.key === 'ArrowRight') stepCarousel(1);
+      }
+    });
+  </script>
+</body>
+</html>
