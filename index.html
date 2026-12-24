@@ -276,12 +276,32 @@
 
     /* Unified One-Shot Stage covers Chapters 01 (Hero) → 02 (Bio) → 03 (Folder) on #scene-hero */
 
-    /* Works ambient dark stage */
+    /* Works stage: proud open-hands boss IP framing the 3D carousel */
     #scene-works {
       background:
-        radial-gradient(620px circle at 50% 44%, rgba(201, 255, 50, 0.08), transparent 65%),
-        radial-gradient(900px circle at 18% 80%, rgba(24, 58, 74, 0.34), transparent 60%),
-        linear-gradient(180deg, #061118 0%, #03090E 100%);
+        radial-gradient(620px circle at 50% 42%, rgba(201, 255, 50, 0.08), transparent 65%),
+        linear-gradient(180deg, #050e15 0%, #03090E 100%);
+    }
+
+    #scene-works img {
+      object-fit: cover;
+      object-position: center 12%;
+      opacity: 0.72;
+      filter: brightness(0.92) contrast(1.04);
+      transform: scale(1.02);
+      transition: transform 900ms var(--ease-out), opacity 720ms var(--ease-out);
+    }
+
+    #scene-works.is-active img {
+      transform: scale(1);
+    }
+
+    #scene-works::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(3, 9, 14, 0.12) 0%, rgba(3, 9, 14, 0.22) 45%, rgba(3, 9, 14, 0.72) 100%);
+      pointer-events: none;
     }
 
     /* Outro floating animation */
@@ -1960,8 +1980,10 @@
       </div>
     </div>
 
-    <!-- Chapter 04: Dark Ambient Stage for Selected Works -->
-    <div class="stage-scene" id="scene-works"></div>
+    <!-- Chapter 04: Proud Open-Hands Showcase IP Stage for Selected Works -->
+    <div class="stage-scene" id="scene-works">
+      <img src="assets/ip/ip-works-showcase.jpg" alt="" />
+    </div>
 
     <!-- Chapter 05: Zero-Gravity Floating Outro -->
     <div class="stage-scene" id="scene-outro">
