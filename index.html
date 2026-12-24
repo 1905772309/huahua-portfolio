@@ -276,31 +276,40 @@
 
     /* Unified One-Shot Stage covers Chapters 01 (Hero) → 02 (Bio) → 03 (Folder) on #scene-hero */
 
-    /* Works stage: proud open-hands boss IP framing the 3D carousel */
+    /* Works stage: proud open-hands boss IP framed cleanly above & around the 3D carousel */
     #scene-works {
       background:
-        radial-gradient(620px circle at 50% 42%, rgba(201, 255, 50, 0.08), transparent 65%),
+        radial-gradient(620px circle at 50% 34%, rgba(201, 255, 50, 0.08), transparent 65%),
         linear-gradient(180deg, #050e15 0%, #03090E 100%);
     }
 
     #scene-works img {
-      object-fit: cover;
-      object-position: center 12%;
-      opacity: 0.72;
-      filter: brightness(0.92) contrast(1.04);
-      transform: scale(1.02);
+      top: 56px;
+      bottom: auto;
+      left: 50%;
+      right: auto;
+      width: auto;
+      max-width: 100%;
+      height: min(68vh, 660px);
+      object-fit: contain;
+      object-position: center top;
+      opacity: 0.88;
+      filter: brightness(0.96) contrast(1.04);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+      transform: translateX(-50%) scale(1.03);
       transition: transform 900ms var(--ease-out), opacity 720ms var(--ease-out);
     }
 
     #scene-works.is-active img {
-      transform: scale(1);
+      transform: translateX(-50%) scale(1);
     }
 
     #scene-works::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(3, 9, 14, 0.12) 0%, rgba(3, 9, 14, 0.22) 45%, rgba(3, 9, 14, 0.72) 100%);
+      background: linear-gradient(180deg, rgba(3, 9, 14, 0.08) 0%, rgba(3, 9, 14, 0.14) 50%, rgba(3, 9, 14, 0.72) 100%);
       pointer-events: none;
     }
 
@@ -1122,9 +1131,9 @@
     }
 
     .carousel-shell {
-      margin-top: 38px;
+      margin-top: 96px;
       position: relative;
-      height: 450px;
+      height: 390px;
       perspective: 1400px;
       display: flex;
       align-items: center;
