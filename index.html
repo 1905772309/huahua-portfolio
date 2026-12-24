@@ -276,41 +276,38 @@
 
     /* Unified One-Shot Stage covers Chapters 01 (Hero) → 02 (Bio) → 03 (Folder) on #scene-hero */
 
-    /* Works stage: proud open-hands boss IP framed cleanly above & around the 3D carousel */
+    /* Works stage: clean dark studio backdrop (full IP sits inline above carousel with zero overlap) */
     #scene-works {
       background:
-        radial-gradient(620px circle at 50% 34%, rgba(201, 255, 50, 0.08), transparent 65%),
+        radial-gradient(680px circle at 50% 36%, rgba(201, 255, 50, 0.08), transparent 65%),
         linear-gradient(180deg, #050e15 0%, #03090E 100%);
     }
 
-    #scene-works img {
-      top: 56px;
-      bottom: auto;
-      left: 50%;
-      right: auto;
-      width: auto;
-      max-width: 100%;
-      height: min(68vh, 660px);
-      object-fit: contain;
-      object-position: center top;
-      opacity: 0.88;
-      filter: brightness(0.96) contrast(1.04);
-      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
-      mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
-      transform: translateX(-50%) scale(1.03);
-      transition: transform 900ms var(--ease-out), opacity 720ms var(--ease-out);
-    }
-
-    #scene-works.is-active img {
-      transform: translateX(-50%) scale(1);
-    }
-
-    #scene-works::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(3, 9, 14, 0.08) 0%, rgba(3, 9, 14, 0.14) 50%, rgba(3, 9, 14, 0.72) 100%);
+    .works-ip-stage {
+      position: relative;
+      margin: 18px auto -20px;
+      width: min(100%, 920px);
+      display: flex;
+      justify-content: center;
       pointer-events: none;
+      z-index: 1;
+    }
+
+    .works-ip-stage img {
+      width: min(100%, 760px);
+      height: auto;
+      max-height: 430px;
+      object-fit: contain;
+      display: block;
+      -webkit-mask-image:
+        linear-gradient(180deg, #000 0%, #000 84%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(180deg, #000 0%, #000 84%, transparent 100%),
+        linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-composite: intersect;
+      filter: brightness(0.98) contrast(1.04);
     }
 
     /* Outro floating animation */
@@ -1131,9 +1128,10 @@
     }
 
     .carousel-shell {
-      margin-top: 96px;
+      margin-top: 12px;
       position: relative;
-      height: 390px;
+      z-index: 2;
+      height: 410px;
       perspective: 1400px;
       display: flex;
       align-items: center;
@@ -1989,10 +1987,8 @@
       </div>
     </div>
 
-    <!-- Chapter 04: Proud Open-Hands Showcase IP Stage for Selected Works -->
-    <div class="stage-scene" id="scene-works">
-      <img src="assets/ip/ip-works-showcase.jpg" alt="" />
-    </div>
+    <!-- Chapter 04: Clean Dark Ambient Stage for Selected Works -->
+    <div class="stage-scene" id="scene-works"></div>
 
     <!-- Chapter 05: Zero-Gravity Floating Outro -->
     <div class="stage-scene" id="scene-outro">
@@ -2141,6 +2137,10 @@
 
         <div class="works-filters" id="worksFilters" role="tablist" aria-label="作品分类筛选">
           <!-- Rendered by JS -->
+        </div>
+
+        <div class="works-ip-stage" aria-hidden="true">
+          <img src="assets/ip/ip-works-showcase.jpg" alt="" loading="lazy" />
         </div>
 
         <div class="carousel-shell" id="carouselShell">
