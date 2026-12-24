@@ -430,27 +430,41 @@
     }
 
     .hero-display {
-      font-family: var(--font-sans);
-      font-size: clamp(32px, 4.2vw, 54px);
-      line-height: 1.2;
-      font-weight: 800;
-      letter-spacing: -0.015em;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      line-height: 1.05;
       color: var(--text-primary);
       text-shadow: 0 12px 40px rgba(3, 9, 14, 0.72);
     }
 
-    .hero-display .accent {
+    .hero-display .hero-cn-lead {
+      font-family: var(--font-sans);
+      font-size: clamp(44px, 5.4vw, 72px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
       color: var(--accent);
+      text-shadow: 0 0 28px rgba(201, 255, 50, 0.28), 0 10px 30px rgba(3, 9, 14, 0.75);
     }
 
-    .hero-name-tag {
+    .hero-display .hero-en-name {
       font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+      font-size: clamp(42px, 5.2vw, 70px);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .hero-role-title {
+      margin-top: 10px;
+      font-family: var(--font-sans);
+      font-size: clamp(22px, 2.6vw, 34px);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--accent);
+      letter-spacing: 0.01em;
     }
 
     .hero-headline-cn {
@@ -1981,10 +1995,10 @@
 
         <div class="hero-bottom-grid">
           <div class="hero-copy">
-            <div class="hero-name-tag">TANG MEI · 花花</div>
-            <h1 class="hero-display">我把混乱，<br />变成<span class="accent">能推进的方案。</span></h1>
+            <h1 class="hero-display"><span class="hero-cn-lead">我是</span><span class="hero-en-name">TANG MEI</span></h1>
+            <p class="hero-role-title">视觉 / UI 设计师</p>
             <p class="hero-sub">
-              聚焦品牌官网、B 端系统、移动 App 与 AI 独立建站，用清晰逻辑与克制美感把复杂需求推到上线。
+              8 年设计经验，用清晰逻辑与恰当美感连接品牌、产品与人。
             </p>
             <div class="hero-actions">
               <a class="btn-primary" href="#works">查看精选作品 ↗</a>
