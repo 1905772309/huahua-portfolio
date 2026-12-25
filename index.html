@@ -276,39 +276,11 @@
 
     /* Unified One-Shot Stage covers Chapters 01 (Hero) → 02 (Bio) → 03 (Folder) on #scene-hero */
 
-    /* Works stage: clean dark studio backdrop (full IP sits inline above carousel with zero overlap) */
+    /* Works stage: handled continuously by unified #scene-hero canvas (zero pop-in or jump) */
     #scene-works {
       background:
         radial-gradient(680px circle at 50% 36%, rgba(201, 255, 50, 0.08), transparent 65%),
         linear-gradient(180deg, #050e15 0%, #03090E 100%);
-    }
-
-    .works-ip-stage {
-      position: relative;
-      margin: 18px auto -20px;
-      width: min(100%, 920px);
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 1;
-      transition: opacity 280ms ease-out;
-    }
-
-    .works-ip-stage img {
-      width: min(100%, 760px);
-      height: auto;
-      max-height: 430px;
-      object-fit: contain;
-      display: block;
-      -webkit-mask-image:
-        linear-gradient(180deg, transparent 0%, #000 7%, #000 84%, transparent 100%),
-        linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      -webkit-mask-composite: source-in;
-      mask-image:
-        linear-gradient(180deg, transparent 0%, #000 7%, #000 84%, transparent 100%),
-        linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
-      mask-composite: intersect;
-      filter: brightness(0.98) contrast(1.04);
     }
 
     /* Outro floating animation */
@@ -1129,10 +1101,10 @@
     }
 
     .carousel-shell {
-      margin-top: 12px;
+      margin-top: 38px;
       position: relative;
       z-index: 2;
-      height: 410px;
+      height: 430px;
       perspective: 1400px;
       display: flex;
       align-items: center;
@@ -2140,10 +2112,6 @@
           <!-- Rendered by JS -->
         </div>
 
-        <div class="works-ip-stage" aria-hidden="true">
-          <img src="assets/ip/ip-works-showcase.jpg" alt="" loading="lazy" />
-        </div>
-
         <div class="carousel-shell" id="carouselShell">
           <div class="carousel-track" id="carouselTrack">
             <!-- Rendered by JS -->
@@ -2380,7 +2348,7 @@
       hero: document.getElementById('scene-hero'),
       bio: document.getElementById('scene-hero'),
       folder: document.getElementById('scene-hero'),
-      works: document.getElementById('scene-works'),
+      works: document.getElementById('scene-hero'),
       outro: document.getElementById('scene-outro'),
     };
     const navLinks = Array.from(document.querySelectorAll('.nav-link'));
@@ -2423,9 +2391,6 @@
     const bioSectionEl = document.getElementById('bio');
     const folderSectionEl = document.getElementById('folder');
     const worksSectionEl = document.getElementById('works');
-    const worksIpStageEl = document.querySelector('.works-ip-stage');
-    const heroSceneEl = document.getElementById('scene-hero');
-    const worksSceneEl = document.getElementById('scene-works');
     const heroGazeWrap = document.getElementById('heroGazeWrap');
     const heroCursorGlow = document.getElementById('heroCursorGlow');
     const heroGazeCanvas = document.getElementById('heroGazeCanvas');
@@ -2724,24 +2689,16 @@
       const ease3 = folderToWorksSmooth > 0.5 ? 0.072 : 0.095;
       folderToWorksSmooth = Math.abs(d3) > 0.0004 ? folderToWorksSmooth + d3 * ease3 : folderToWorksTarget;
 
-      const inFolderToWorksAnim = !prefersReducedMotion && folderToWorksSmooth > 0.015 && folderToWorksSmooth < 0.96;
-
-      // Seamless handoff between unified 03→04 transition canvas and Chapter 04's unobstructed inline 2K IP
-      if (worksIpStageEl) {
-        worksIpStageEl.style.opacity = inFolderToWorksAnim ? '0' : '1';
-      }
-      if (activeChapterId === 'works' && heroSceneEl && worksSceneEl) {
-        heroSceneEl.classList.toggle('is-active', inFolderToWorksAnim);
-        worksSceneEl.classList.toggle('is-active', !inFolderToWorksAnim);
-      }
-
-      if (activeChapterId === 'hero' || activeChapterId === 'bio' || activeChapterId === 'folder' || inFolderToWorksAnim || canvasNeedsRedraw) {
+      if (activeChapterId === 'hero' || activeChapterId === 'bio' || activeChapterId === 'folder' || activeChapterId === 'works' || canvasNeedsRedraw) {
         let imgToDraw = null;
         let drawKey = '';
         let parallaxWeight = 0;
 
         if (prefersReducedMotion) {
-          if (activeChapterId === 'folder' && folderStillImg) {
+          if (activeChapterId === 'works' && worksStillImg) {
+            imgToDraw = worksStillImg;
+            drawKey = 'still-works';
+          } else if (activeChapterId === 'folder' && folderStillImg) {
             imgToDraw = folderStillImg;
             drawKey = 'still-folder';
           } else if (activeChapterId === 'bio' && bioStillImg) {
@@ -2754,7 +2711,8 @@
               drawKey = `gaze-${idx}`;
             }
           }
-        } else if (folderToWorksSmooth >= 0.96 && worksStillImg) {
+        } else if (folderToWorksSmooth >= 0.985 && worksStillImg) {
+          // Chapter 04 at rest: native 2K open-hands boss showcase directly on unified canvas (zero jump)
           imgToDraw = worksStillImg;
           drawKey = 'still-works';
         } else if (folderToWorksSmooth > 0.015) {
