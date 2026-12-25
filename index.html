@@ -291,6 +291,7 @@
       justify-content: center;
       pointer-events: none;
       z-index: 1;
+      transition: opacity 280ms ease-out;
     }
 
     .works-ip-stage img {
@@ -300,11 +301,11 @@
       object-fit: contain;
       display: block;
       -webkit-mask-image:
-        linear-gradient(180deg, #000 0%, #000 84%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, #000 7%, #000 84%, transparent 100%),
         linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
       -webkit-mask-composite: source-in;
       mask-image:
-        linear-gradient(180deg, #000 0%, #000 84%, transparent 100%),
+        linear-gradient(180deg, transparent 0%, #000 7%, #000 84%, transparent 100%),
         linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
       mask-composite: intersect;
       filter: brightness(0.98) contrast(1.04);
@@ -2417,10 +2418,14 @@
     );
     chapters.forEach(ch => chapterObserver.observe(ch));
 
-    // ============ 2. Unified One-Shot Stage: 01 Gaze → 01→02 Step & Present → 02→03 Walk & Sit ============
+    // ============ 2. Unified One-Shot Stage: 01 Gaze → 01→02 → 02→03 → 03→04 Stand & Open Arms ============
     const heroSectionEl = document.getElementById('hero');
     const bioSectionEl = document.getElementById('bio');
     const folderSectionEl = document.getElementById('folder');
+    const worksSectionEl = document.getElementById('works');
+    const worksIpStageEl = document.querySelector('.works-ip-stage');
+    const heroSceneEl = document.getElementById('scene-hero');
+    const worksSceneEl = document.getElementById('scene-works');
     const heroGazeWrap = document.getElementById('heroGazeWrap');
     const heroCursorGlow = document.getElementById('heroCursorGlow');
     const heroGazeCanvas = document.getElementById('heroGazeCanvas');
@@ -2434,8 +2439,10 @@
     const gazeFrames = new Array(TOTAL_FRAMES).fill(null);
     const heroToBioFrames = new Array(TOTAL_FRAMES).fill(null);
     const bioToFolderFrames = new Array(TOTAL_FRAMES).fill(null);
+    const folderToWorksFrames = new Array(TOTAL_FRAMES).fill(null);
     let bioStillImg = null;
     let folderStillImg = null;
+    let worksStillImg = null;
 
     let lastDrawnKey = '';
     let canvasNeedsRedraw = true;
@@ -2450,6 +2457,8 @@
     let heroToBioSmooth = 0;
     let bioToFolderTarget = 0;
     let bioToFolderSmooth = 0;
+    let folderToWorksTarget = 0;
+    let folderToWorksSmooth = 0;
 
     function resizeHeroCanvas() {
       const rect = heroGazeWrap.getBoundingClientRect();
@@ -2550,6 +2559,17 @@
       bioToFolderTarget = rawB < 0.42
         ? (rawB / 0.42) * 0.56
         : 0.56 + ((rawB - 0.42) / 0.58) * 0.44;
+
+      // Segment 3: 03 Folder → 04 Works (close laptop, stand up, cat leaps to shoulder, open both arms)
+      if (worksSectionEl) {
+        const folderRect = folderSectionEl.getBoundingClientRect();
+        const fStart = folderSectionEl.offsetTop + Math.min(90, folderRect.height * 0.1);
+        const fEnd = Math.max(fStart + 240, worksSectionEl.offsetTop - window.innerHeight * 0.04);
+        const rawF = Math.max(0, Math.min(1, (y - fStart) / (fEnd - fStart)));
+        folderToWorksTarget = rawF < 0.45
+          ? (rawF / 0.45) * 0.54
+          : 0.54 + ((rawF - 0.45) / 0.55) * 0.46;
+      }
     }
 
     function updateScrollProgress() {
@@ -2628,9 +2648,16 @@
         sFolder.src = 'assets/ip/ip-sofa-laptop.jpg';
         sFolder.onload = () => { folderStillImg = sFolder; canvasNeedsRedraw = true; };
 
-        // Wave 2: 01→02 sequence, then Wave 3: 02→03 sequence
+        const sWorks = new Image();
+        sWorks.decoding = 'async';
+        sWorks.src = 'assets/ip/ip-works-showcase.jpg';
+        sWorks.onload = () => { worksStillImg = sWorks; canvasNeedsRedraw = true; };
+
+        // Wave 2: 01→02, Wave 3: 02→03, Wave 4: 03→04
         preloadSequence('assets/ip/hero-to-bio', heroToBioFrames, 0, () => {
-          preloadSequence('assets/ip/bio-to-folder', bioToFolderFrames, 0);
+          preloadSequence('assets/ip/bio-to-folder', bioToFolderFrames, 0, () => {
+            preloadSequence('assets/ip/folder-to-works', folderToWorksFrames, 0);
+          });
         });
       }
 
@@ -2642,6 +2669,7 @@
     updateScrollProgress();
     heroToBioSmooth = heroToBioTarget;
     bioToFolderSmooth = bioToFolderTarget;
+    folderToWorksSmooth = folderToWorksTarget;
     window.addEventListener('resize', () => {
       resizeHeroCanvas();
       updateStoryScrollTargets();
@@ -2680,7 +2708,7 @@
       });
     }
 
-    // Unified 60fps render loop for Chapters 01 → 02 → 03
+    // Unified 60fps render loop for Chapters 01 → 02 → 03 → 04
     function animateUnifiedStoryStage() {
       smoothNx += (targetNx - smoothNx) * 0.13;
       smoothNy += (targetNy - smoothNy) * 0.1;
@@ -2692,7 +2720,22 @@
       const ease2 = bioToFolderSmooth > 0.5 ? 0.068 : 0.095;
       bioToFolderSmooth = Math.abs(d2) > 0.0004 ? bioToFolderSmooth + d2 * ease2 : bioToFolderTarget;
 
-      if (activeChapterId === 'hero' || activeChapterId === 'bio' || activeChapterId === 'folder' || canvasNeedsRedraw) {
+      const d3 = folderToWorksTarget - folderToWorksSmooth;
+      const ease3 = folderToWorksSmooth > 0.5 ? 0.072 : 0.095;
+      folderToWorksSmooth = Math.abs(d3) > 0.0004 ? folderToWorksSmooth + d3 * ease3 : folderToWorksTarget;
+
+      const inFolderToWorksAnim = !prefersReducedMotion && folderToWorksSmooth > 0.015 && folderToWorksSmooth < 0.96;
+
+      // Seamless handoff between unified 03→04 transition canvas and Chapter 04's unobstructed inline 2K IP
+      if (worksIpStageEl) {
+        worksIpStageEl.style.opacity = inFolderToWorksAnim ? '0' : '1';
+      }
+      if (activeChapterId === 'works' && heroSceneEl && worksSceneEl) {
+        heroSceneEl.classList.toggle('is-active', inFolderToWorksAnim);
+        worksSceneEl.classList.toggle('is-active', !inFolderToWorksAnim);
+      }
+
+      if (activeChapterId === 'hero' || activeChapterId === 'bio' || activeChapterId === 'folder' || inFolderToWorksAnim || canvasNeedsRedraw) {
         let imgToDraw = null;
         let drawKey = '';
         let parallaxWeight = 0;
@@ -2710,6 +2753,20 @@
               imgToDraw = gazeFrames[idx];
               drawKey = `gaze-${idx}`;
             }
+          }
+        } else if (folderToWorksSmooth >= 0.96 && worksStillImg) {
+          imgToDraw = worksStillImg;
+          drawKey = 'still-works';
+        } else if (folderToWorksSmooth > 0.015) {
+          // Chapter 03 → 04 scroll scrub: close laptop, stand up, cat leaps to shoulder, open both arms
+          const desired = Math.round(folderToWorksSmooth * (TOTAL_FRAMES - 1));
+          const idx = findNearestFrame(folderToWorksFrames, Math.max(0, Math.min(TOTAL_FRAMES - 1, desired)));
+          if (idx !== -1) {
+            imgToDraw = folderToWorksFrames[idx];
+            drawKey = `f2w-${idx}`;
+          } else if (folderStillImg) {
+            imgToDraw = folderStillImg;
+            drawKey = 'still-folder';
           }
         } else if (bioToFolderSmooth >= 0.985 && folderStillImg) {
           // Chapter 03 at rest: native 2K ultra-HD Sofa still
